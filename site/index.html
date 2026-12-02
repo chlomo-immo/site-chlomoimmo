@@ -159,15 +159,21 @@
       <input type="hidden" name="form-name" value="rappel">
       <p class="cache"><label>Ne pas remplir : <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
       <label class="sr-only" for="r-prenom">Prénom</label>
-      <input id="r-prenom" type="text" name="prenom" placeholder="Prénom" autocomplete="given-name" required>
+      <input id="r-prenom" type="text" name="prenom" placeholder="Prénom *" autocomplete="given-name" required>
+      <label class="sr-only" for="r-nom">Nom</label>
+      <input id="r-nom" type="text" name="nom" placeholder="Nom *" autocomplete="family-name" required>
       <label class="sr-only" for="r-tel">Téléphone ou WhatsApp</label>
-      <input id="r-tel" type="tel" name="telephone" placeholder="Téléphone / WhatsApp" autocomplete="tel" required>
-      <label class="sr-only" for="r-projet">Votre projet</label>
-      <select id="r-projet" name="projet">
-        <option value="">Votre projet</option><option>Acheter</option><option>Vendre</option><option>Louer</option><option>Investir</option><option>Alyah</option>
+      <input id="r-tel" type="tel" name="telephone" placeholder="Téléphone / WhatsApp *" autocomplete="tel" required>
+      <label class="sr-only" for="r-email">E-mail (facultatif)</label>
+      <input id="r-email" type="email" name="email" placeholder="E-mail (facultatif)" autocomplete="email">
+      <label class="sr-only" for="r-objet">Objet de votre demande</label>
+      <select id="r-objet" name="objet" required>
+        <option value="">Objet de votre demande *</option><option>Acheter</option><option>Vendre</option><option>Louer</option><option>Investir / Alyah</option>
       </select>
-      <button class="btn btn-or" type="submit">Être rappelé</button>
+      <label class="sr-only" for="r-mots">En quelques mots</label>
+      <input id="r-mots" type="text" name="message" placeholder="En quelques mots (facultatif)" maxlength="300">
       <label class="case-rappel"><input type="checkbox" name="consentement" value="oui" required> J'accepte d'être recontacté au sujet de ma demande.</label>
+      <button class="btn btn-or" type="submit">Être rappelé</button>
     </form>
   </div>
 </section>

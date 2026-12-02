@@ -385,7 +385,7 @@ h2 { font-weight: 600; font-size: clamp(1.7rem, 3.6vw, 2.5rem); }
 .bande-rappel p { margin: 0; color: var(--doux); }
 .form-rappel { display: grid; gap: .6rem; grid-template-columns: 1fr; }
 @media (min-width: 640px) { .form-rappel { grid-template-columns: 1fr 1fr; } }
-@media (min-width: 980px) { .form-rappel { grid-template-columns: 1fr 1fr 1fr auto; } }
+@media (min-width: 980px) { .form-rappel { grid-template-columns: 1fr 1fr 1fr; } .form-rappel .btn { grid-column: 3; } .case-rappel { grid-column: 1 / 3; } }
 .form-rappel input[type="text"], .form-rappel input[type="tel"], .form-rappel select {
   min-height: 48px; padding: .7rem .9rem; font: inherit; font-size: 1rem; border: 1.5px solid #c9bea9; border-radius: 2px; background: #fff; color: var(--encre); width: 100%; }
 .form-rappel input:focus, .form-rappel select:focus { border-color: var(--violet); outline: 2px solid var(--or); outline-offset: 1px; }
