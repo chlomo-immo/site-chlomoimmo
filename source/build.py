@@ -684,6 +684,41 @@ WAZE = "https://waze.com/ul?q=" + "SOHO%20Mefi%205%20Netanya"
 def bouton(href, texte, he, icone="", ext=True, cls=""):
     e = ' rel="noopener" target="_blank"' if ext else ""
     return f'<a class="cv-btn {cls}" href="{href}"{e}>{icone}<span>{texte}<small lang="he" dir="rtl">{he}</small></span></a>'
+AVIS_GOOGLE = "https://www.google.co.il/search?q=%D7%91%D7%99%D7%A7%D7%95%D7%A8%D7%95%D7%AA+%D7%A2%D7%9C+%D7%A9%D7%9C%D7%9E%D7%94+%D7%A9%D7%9E%D7%A2%D7%95%D7%A0%D7%99+-+%D7%99%D7%95%D7%A2%D7%A5+%D7%A0%D7%93%D7%9C%22%D7%9F+%D7%A0%D7%AA%D7%A0%D7%99%D7%94"
+CATALOGUE_WA = "https://wa.me/c/972535333122"
+CLIENTS_ETRANGERS = "https://drive.google.com/file/d/1kDEkKb4OVfA8Wy7fwlsrc0_LcwAibeaK/view"
+WA_CARTE = "https://wa.me/972535333122?text=" + urllib.parse.quote("Bonjour Chlomo, je vous écris depuis votre carte de visite. J'aimerais avoir des renseignements.")
+_s = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"'
+CVI = {
+  "web": f'<svg {_s}><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>',
+  "fb": f'<svg {_s}><path d="M14 8h2.5V4.5H14A4 4 0 0 0 10 8.5V11H7.5v3.5H10V21h3.5v-6.5H16l.5-3.5h-3V9a1 1 0 0 1 1-1z"/></svg>',
+  "ig": f'<svg {_s}><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>',
+  "etoile": f'<svg {_s}><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8 6.8 19.6l1-5.8-4.3-4.1 5.9-.8z"/></svg>',
+  "monde": f'<svg {_s}><path d="M3 18l7-2 4 2 7-2V6l-7 2-4-2-7 2z"/><path d="M10 6v10M14 8v10"/></svg>',
+  "catalogue": f'<svg {_s}><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg>',
+  "contact": f'<svg {_s}><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20a6.5 6.5 0 0 1 13 0M19 8v6M16 11h6"/></svg>',
+  "maison": f'<svg {_s}><path d="M4 11l8-6.5 8 6.5M6 9.5V20h12V9.5M10 20v-5h4v5"/></svg>',
+  "partage": f'<svg {_s}><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4M8.2 13.2l7.6 4"/></svg>',
+  "qr": f'<svg {_s}><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/></svg>',
+}
+def cvb(href, ico, texte, ext=True):
+    e = ' rel="noopener" target="_blank"' if ext else ""
+    return f'<a class="cv-btn" href="{href}"{e}>{ico}<span>{texte}</span></a>'
+VENDUS = "\n".join(f'<figure class="cv-photo-bien"><img src="/images/carte/vendu-{i}.jpg" alt="Appartement vendu à Netanya, photo {i}" loading="lazy" width="457" height="456"><span class="cv-badge">Vendu</span></figure>' for i in range(1, 5))
+PRESTIGE = "\n".join(f'<figure class="cv-photo-bien"><img src="/images/carte/prestige-{i}.jpg" alt="Bien proposé par Chlomo Chemouny, photo {i}" loading="lazy" width="457" height="456"></figure>' for i in range(1, 7))
+TEMOIGNAGES = [
+  ("Ronit Sela", "Nous avons rencontré une personne merveilleuse, sensible, qui parle d'égal à égal et très à l'écoute de nos besoins. J'ai ressenti son énergie positive et lui ai fait confiance immédiatement. Bien sûr, je n'ai pas été déçue et le premier appartement que nous avons vu m'a plu et je l'ai acheté. Je recommande vivement !!!"),
+  ("Shlomit Faradian", "Un niveau au-dessus de tous les autres. Service aimable et professionnel qui tient compte à la fois des besoins des acheteurs et est très à l'écoute des vendeurs. En bref, quiconque cherche une bonne expérience d'achat ou de vente, je recommande vivement !"),
+]
+TEMO_HTML = "\n".join(f'<blockquote class="cv-temo"><div class="cv-etoiles" aria-label="5 étoiles sur 5">★★★★★</div><p>{t}</p><footer>— {n}</footer></blockquote>' for n, t in TEMOIGNAGES)
+FAQ_CARTE = [
+  ("Comment se déroule l'accompagnement pour acheter ou vendre un bien ?", "Je vous accompagne à chaque étape : définition du besoin, sélection des biens, vérifications, négociation et coordination jusqu'à la signature. Un suivi clair, professionnel et transparent, pour un processus simple et sécurisé."),
+  ("Travaillez-vous avec des clients qui vivent à l'étranger ?", "Oui. Je travaille avec des clients israéliens et français, et j'accompagne particulièrement les acheteurs de l'étranger qui veulent acquérir un bien en Israël de manière sûre, avec des biens qui correspondent à leurs besoins. Visites vidéo possibles sur WhatsApp."),
+  ("Combien de temps faut-il pour vendre un appartement ?", "Cela dépend de l'emplacement, du prix et de la demande. Avec un prix juste et une démarche professionnelle, la vente se fait le plus souvent dans un délai raisonnable. Mon objectif : vendre, et vendre dans les meilleures conditions pour vous."),
+  ("Pourquoi travailler avec vous plutôt qu'avec un autre agent ?", "Je connais le marché de Netanya et des environs, et j'accompagne de nombreux résidents étrangers de A à Z : vérification du bien, négociation, suivi et transparence. Vous avez un interlocuteur unique, en français, qui défend vos intérêts."),
+]
+FAQ_HTML = "\n".join(f'<details class="cv-faq"><summary>{q}</summary><p>{r}</p></details>' for q, r in FAQ_CARTE)
+
 carte_html = f"""<!DOCTYPE html>
 <html lang="fr" dir="ltr">
 <head>
@@ -695,58 +730,135 @@ carte_html = f"""<!DOCTYPE html>
 <link rel="canonical" href="{SITE}/carte/">
 <meta name="theme-color" content="#26215B">
 <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
-<meta property="og:title" content="Chlomo Chemouny · שלמה שמעוני – Carte de visite">
-<meta property="og:description" content="Conseiller immobilier francophone à Netanya · יועץ נדל״ן בנתניה">
+<meta property="og:title" content="Chlomo Chemouny · Conseiller immobilier francophone à Netanya">
+<meta property="og:description" content="Ma carte de visite : WhatsApp, biens, avis clients · יועץ נדל״ן בנתניה">
 <meta property="og:image" content="{SITE}/images/og-image.jpg">
 <meta property="og:url" content="{SITE}/carte/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Montserrat:wght@300;600;700&family=Heebo:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500;600;700&family=Heebo:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/carte.css">
 </head>
 <body>
 <main class="cv">
-  <div class="cv-fond" aria-hidden="true"><img src="/images/netanya-coucher-soleil-1000.jpg" alt=""></div>
-  <div class="cv-carte">
+  <header class="cv-couverture">
+    <img class="cv-couv-fond" src="/images/netanya-coucher-soleil-1000.jpg" alt="" aria-hidden="true">
     <img class="cv-logo" src="/images/logo-unity-or.png" alt="by Unity Real Estate Group" width="263" height="160">
+  </header>
+
+  <section class="cv-identite">
     <img class="cv-photo" src="/images/chlomo-chemouny-480.webp" alt="Chlomo Chemouny" width="480" height="480">
-    <h1><span lang="he" dir="rtl" class="cv-he">שלמה שמעוני</span>Chlomo Chemouny</h1>
-    <p class="cv-titre"><span lang="he" dir="rtl">יועץ נדל״ן</span> · Conseiller immobilier francophone</p>
-    <p class="cv-lieu">Netanya · {UNITY}</p>
+    <p class="cv-he" lang="he" dir="rtl">שלמה שמעוני</p>
+    <h1>Chlomo Chemouny</h1>
+    <p class="cv-titre">Conseiller immobilier francophone · Netanya</p>
+    <p class="cv-lieu">{UNITY}</p>
     <p class="cv-licence">Licence n° {LICENCE} · <span lang="he" dir="rtl">רישיון מס׳ {LICENCE}</span></p>
 
-    <div class="cv-actions">
-      {bouton("tel:" + TEL, "Appeler", "התקשרו", ICO["tel"], ext=False, cls="cv-principal")}
-      {bouton(WA, "WhatsApp", "וואטסאפ", ICO["wa"], cls="cv-principal")}
-      {bouton("/chlomo-chemouny.vcf", "Enregistrer mon contact", "שמירת איש קשר", ICO["maison"], ext=False)}
-      {bouton("/", "Mon site", "האתר שלי", "", ext=False)}
-      {bouton("/biens/", "Biens à vendre", "נכסים למכירה", "", ext=False)}
-      {bouton("/contact/", "Être rappelé", "חזרו אליי", "", ext=False)}
-      {bouton(IG, "Instagram", "אינסטגרם")}
-      {bouton(FB, "Facebook", "פייסבוק")}
-      {bouton(WAZE, "Itinéraire bureau (Waze)", "ניווט למשרד", ICO["pin"])}
+    <div class="cv-principaux">
+      <a class="cv-gros cv-or" href="{WA_CARTE}" rel="noopener" target="_blank">{ICO["wa"]}<span>WhatsApp</span></a>
+      <a class="cv-gros" href="tel:{TEL}">{ICO["tel"]}<span>Appeler</span></a>
     </div>
 
-    <button class="cv-partager" type="button" id="partager">Partager ma carte · <span lang="he" dir="rtl">שיתוף הכרטיס</span></button>
-
-    <div class="cv-infos">
-      <p><strong>{TEL_AFF}</strong> · {TEL_INTL}</p>
-      <p>{BUREAU} · sur rendez-vous</p>
-      <p>Dim.–jeu. 8 h–20 h 30 · Ven. 8 h–12 h</p>
+    <div class="cv-grille">
+      {cvb("/", CVI["web"], "Mon site", ext=False)}
+      {cvb("/biens/", CVI["maison"], "Biens à vendre", ext=False)}
+      {cvb(FB, CVI["fb"], "Facebook")}
+      {cvb(IG, CVI["ig"], "Instagram")}
+      {cvb(AVIS_GOOGLE, CVI["etoile"], "Avis Google")}
+      {cvb(CLIENTS_ETRANGERS, CVI["monde"], "Clients étrangers")}
+      {cvb(CATALOGUE_WA, CVI["catalogue"], "Catalogue WhatsApp")}
+      {cvb(WAZE, ICO["pin"], "Itinéraire bureau")}
     </div>
-    <img class="cv-signature" src="/images/signature-chlomo-unity.png" alt="Chlomo Chemouny, conseiller immobilier francophone, Netanya, by Unity Real Estate Group" width="731" height="160" loading="lazy">
-  </div>
+
+    <a class="cv-enregistrer" href="/chlomo-chemouny.vcf">{CVI["contact"]}<span>Enregistrer le contact</span></a>
+  </section>
+
+  <section class="cv-bloc">
+    <h2>À propos de moi</h2>
+    <p>Je m'appelle Chlomo Chemouny, conseiller immobilier à Netanya et alentours. J'accompagne des résidents israéliens et étrangers dans l'achat et la vente de biens, dans le neuf comme dans l'ancien, ainsi qu'en immobilier commercial.</p>
+    <p>Je travaille de manière ciblée, rigoureuse et transparente : de l'analyse initiale et la vérification du bien à une négociation précise, jusqu'à une transaction claire et sécurisée.</p>
+    <p>Je connais le marché local et les besoins des clients qui viennent de l'étranger. Je vous accompagne en français, en hébreu et en anglais. Parlez-moi de votre projet.</p>
+    <ul class="cv-atouts">
+      <li><strong>Accompagnement personnel</strong><span>Un seul interlocuteur, du début à la fin</span></li>
+      <li><strong>Français · hébreu · anglais</strong><span>Pour vous et pour la partie israélienne</span></li>
+      <li><strong>Israël et étranger</strong><span>Visites vidéo, suivi à distance</span></li>
+      <li><strong>Neuf, ancien, commercial</strong><span>Achat, vente et location</span></li>
+    </ul>
+  </section>
+
+  <section class="cv-bloc">
+    <h2>Mes propriétés</h2>
+    <div class="cv-galerie">
+{PRESTIGE}
+    </div>
+    <a class="cv-lien" href="/biens/">Voir la sélection et les prix →</a>
+  </section>
+
+  <section class="cv-bloc">
+    <h2>Propriétés vendues</h2>
+    <div class="cv-galerie">
+{VENDUS}
+    </div>
+  </section>
+
+  <section class="cv-bloc">
+    <h2>Témoignages clients</h2>
+    <div class="cv-temos">
+{TEMO_HTML}
+    </div>
+    <a class="cv-avis" href="{AVIS_GOOGLE}" rel="noopener" target="_blank">{CVI["etoile"]}<span>Voir tous les avis Google</span></a>
+  </section>
+
+  <section class="cv-bloc">
+    <h2>Questions fréquentes</h2>
+{FAQ_HTML}
+  </section>
+
+  <section class="cv-bloc">
+    <h2>Vous cherchez un bien ?</h2>
+    <p>Laissez vos coordonnées : je vous rappelle avec des biens adaptés à votre recherche.</p>
+    <form class="cv-form" name="carte" method="POST" action="/merci/" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="carte">
+      <p hidden><label>Ne pas remplir <input name="bot-field"></label></p>
+      <label>Nom et prénom<input name="nom" autocomplete="name" required></label>
+      <label>Téléphone (avec indicatif)<input name="telephone" type="tel" autocomplete="tel" placeholder="+33 6… ou 05…" required></label>
+      <label>Votre recherche (facultatif)<textarea name="message" rows="3" placeholder="Ex. : 4 pièces, vue mer, budget…"></textarea></label>
+      <button type="submit">Envoyer ma demande</button>
+    </form>
+  </section>
+
+  <section class="cv-bloc cv-partage">
+    <h2>Vous connaissez quelqu'un qui achète ou vend ?</h2>
+    <p>Partagez ma carte, je m'occuperai bien de lui.</p>
+    <div class="cv-principaux">
+      <button class="cv-gros cv-or" type="button" id="partager">{CVI["partage"]}<span>Partager</span></button>
+      <button class="cv-gros" type="button" id="qr-bouton">{CVI["qr"]}<span>Code QR</span></button>
+    </div>
+    <div id="qr" class="cv-qr" hidden><img src="/images/carte/qr-carte.svg" alt="Code QR vers chlomoimmo.com/carte" width="220" height="220"><p>Scannez pour ouvrir ma carte</p></div>
+  </section>
+
+  <footer class="cv-pied">
+    <div class="cv-signature">
+      <img class="cv-sig-nom" src="/images/signature-nom.png" alt="Chlomo Chemouny, conseiller immobilier francophone, Netanya" width="408" height="101">
+      <span class="cv-sig-trait" aria-hidden="true"></span>
+      <img class="cv-sig-unity" src="/images/signature-unity.png" alt="by Unity Real Estate Group" width="263" height="160">
+    </div>
+    <p>{TEL_INTL} · {BUREAU} · sur rendez-vous</p>
+    <p>Dim.–jeu. 8 h–20 h 30 · Ven. 8 h–12 h</p>
+  </footer>
 </main>
 <script>
 {{
   const b = document.getElementById('partager');
   b.addEventListener('click', async () => {{
-    const data = {{ title: 'Chlomo Chemouny – Conseiller immobilier à Netanya', url: location.href }};
+    const url = '{SITE}/carte/';
     try {{
-      if (navigator.share) {{ await navigator.share(data); }}
-      else {{ await navigator.clipboard.writeText(location.href); b.textContent = 'Lien copié ✓'; }}
+      if (navigator.share) {{ await navigator.share({{ title: 'Chlomo Chemouny – Conseiller immobilier à Netanya', url }}); }}
+      else {{ await navigator.clipboard.writeText(url); b.querySelector('span').textContent = 'Lien copié ✓'; }}
     }} catch (e) {{}}
   }});
+  const q = document.getElementById('qr-bouton'), z = document.getElementById('qr');
+  q.addEventListener('click', () => {{ z.hidden = !z.hidden; }});
 }}
 </script>
 </body>
