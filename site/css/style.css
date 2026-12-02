@@ -369,3 +369,25 @@ h2 { font-weight: 600; font-size: clamp(1.7rem, 3.6vw, 2.5rem); }
 
 /* Portrait dans la section nuit */
 .portrait-nuit img { width: 100%; max-width: 380px; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 15%; margin: 0 auto; }
+
+/* Logo Unity dans l'en-tête */
+.logo { display: flex; align-items: center; gap: .9rem; }
+.logo-nom { display: block; line-height: 1.2; }
+.logo-nom strong { display: block; }
+.logo-unity { height: 40px; width: auto; padding-left: .9rem; border-left: 1px solid rgba(182,154,107,.6); }
+@media (max-width: 420px) { .logo-unity { height: 36px; padding-left: .6rem; } .logo { gap: .6rem; } .logo-nom strong { font-size: .88rem; } }
+
+/* Formulaire « Être rappelé » */
+.bande-rappel { background: #fff; border-bottom: 1px solid #e4dccd; padding: 2.5rem 0; }
+.rappel-grille { display: grid; gap: 1.25rem; align-items: center; }
+@media (min-width: 980px) { .rappel-grille { grid-template-columns: .8fr 1.6fr; gap: 2.5rem; } }
+.bande-rappel h2 { font-size: clamp(1.4rem, 3vw, 1.8rem); margin-bottom: .3rem; }
+.bande-rappel p { margin: 0; color: var(--doux); }
+.form-rappel { display: grid; gap: .6rem; grid-template-columns: 1fr; }
+@media (min-width: 640px) { .form-rappel { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 980px) { .form-rappel { grid-template-columns: 1fr 1fr 1fr auto; } }
+.form-rappel input[type="text"], .form-rappel input[type="tel"], .form-rappel select {
+  min-height: 48px; padding: .7rem .9rem; font: inherit; font-size: 1rem; border: 1.5px solid #c9bea9; border-radius: 2px; background: #fff; color: var(--encre); width: 100%; }
+.form-rappel input:focus, .form-rappel select:focus { border-color: var(--violet); outline: 2px solid var(--or); outline-offset: 1px; }
+.case-rappel { grid-column: 1 / -1; font-size: .85rem; color: var(--doux); display: flex; gap: .5rem; align-items: flex-start; }
+.case-rappel input { width: 18px; height: 18px; margin-top: .15rem; accent-color: var(--violet); flex: none; }

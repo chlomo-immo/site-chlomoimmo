@@ -4,7 +4,7 @@ from content import ARTICLES, REG
 import urllib.parse
 BIENS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "biens.json"), encoding="utf-8"))
 
-SITE = "https://site-chlomoimmo.netlify.app"   # passera à https://chlomoimmo.com après achat du domaine
+SITE = "https://chlomoimmo.com"
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "site")
 TEL_AFF = "053-533-3122"
 TEL_INTL = "+972 53-533-3122"
@@ -148,9 +148,9 @@ def header(actif):
         return f'<li><a href="{href}"{cur}>{label}</a></li>'
     return f'''<header class="entete">
   <div class="conteneur">
-    <a class="logo" href="/" aria-label="Chlomo Chemouny – accueil">
-      <strong>Chlomo Chemouny</strong>
-      <span>Immobilier · Netanya</span>
+    <a class="logo" href="/" aria-label="Chlomo Chemouny, Unity Real Estate Group – accueil">
+      <span class="logo-nom"><strong>Chlomo Chemouny</strong><span>Immobilier · Netanya</span></span>
+      <img class="logo-unity" src="/images/logo-unity-or.png" alt="by Unity Real Estate Group" width="263" height="160">
     </a>
     <a class="btn-entete-wa" href="{WA}" rel="noopener" target="_blank">{ICO["wa"]}<span>WhatsApp</span></a>
     <nav class="nav" aria-label="Navigation principale">
@@ -325,6 +325,30 @@ accueil = head("Chlomo Chemouny, conseiller immobilier francophone à Netanya",
     <li><span>Langues</span>Français · Hébreu</li>
   </ul>
 </div>
+
+
+<section class="bande-rappel" aria-labelledby="rappel-titre">
+  <div class="conteneur rappel-grille">
+    <div>
+      <h2 id="rappel-titre"><span class="leger">Être rappelé</span> par Chlomo</h2>
+      <p>Laissez votre prénom et votre numéro : je vous rappelle en français.</p>
+    </div>
+    <form class="form-rappel" name="rappel" method="POST" action="/merci/" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="rappel">
+      <p class="cache"><label>Ne pas remplir : <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <label class="sr-only" for="r-prenom">Prénom</label>
+      <input id="r-prenom" type="text" name="prenom" placeholder="Prénom" autocomplete="given-name" required>
+      <label class="sr-only" for="r-tel">Téléphone ou WhatsApp</label>
+      <input id="r-tel" type="tel" name="telephone" placeholder="Téléphone / WhatsApp" autocomplete="tel" required>
+      <label class="sr-only" for="r-projet">Votre projet</label>
+      <select id="r-projet" name="projet">
+        <option value="">Votre projet</option><option>Acheter</option><option>Vendre</option><option>Louer</option><option>Investir</option><option>Alyah</option>
+      </select>
+      <button class="btn btn-or" type="submit">Être rappelé</button>
+      <label class="case-rappel"><input type="checkbox" name="consentement" value="oui" required> J'accepte d'être recontacté au sujet de ma demande.</label>
+    </form>
+  </div>
+</section>
 
 <section class="section" aria-labelledby="public-titre">
   <div class="conteneur">
