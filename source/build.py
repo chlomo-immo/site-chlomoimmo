@@ -4,7 +4,7 @@ from content import ARTICLES, REG
 import urllib.parse
 BIENS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "biens.json"), encoding="utf-8"))
 
-SITE = "https://chlomo-chemouny.netlify.app"
+SITE = "https://site-chlomoimmo.netlify.app"   # passera à https://chlomoimmo.com après achat du domaine
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "site")
 TEL_AFF = "053-533-3122"
 TEL_INTL = "+972 53-533-3122"
@@ -182,7 +182,6 @@ def footer():
         <h2>Contact</h2>
         <ul>
           <li>Téléphone et WhatsApp : <a href="tel:{TEL}">{TEL_AFF}</a><br><span class="discret">Depuis l'étranger : {TEL_INTL}</span></li>
-          <li>E-mail : <a href="{EMAIL_LIEN}">{EMAIL_AFF}</a></li>
           <li>Bureau : {BUREAU} (sur rendez-vous)</li>
           <li>Dimanche – jeudi 8 h – 20 h 30 · Vendredi 8 h – 12 h</li>
           <li><a href="/chlomo-chemouny.vcf" download>Enregistrer mon contact</a></li>
@@ -212,7 +211,7 @@ def footer():
 </html>
 '''
 
-def cta(titre="On en parle ensemble ?", texte="Dites-moi où vous en êtes : ville de résidence, projet, calendrier. Je vous réponds en français, par téléphone, WhatsApp ou e-mail."):
+def cta(titre="On en parle ensemble ?", texte="Dites-moi où vous en êtes : ville de résidence, projet, calendrier. Je vous réponds en français, par téléphone ou WhatsApp."):
     return f'''<section class="section section-violette" aria-labelledby="cta-titre">
   <div class="conteneur centre">
     <h2 id="cta-titre">{titre}</h2>
@@ -263,7 +262,8 @@ def carte(a):
   <a class="lien-suite" href="{a["slug"]}" aria-label="Lire : {html.escape(a["court"])}">Lire le guide →</a>
 </article>'''
 
-CARTES = "\n".join(carte(a) for a in ARTICLES)
+CARTES = "\n".join(carte(a) for a in ARTICLES) if ARTICLES_PUBLIES else \
+  '<div class="carte" style="grid-column:1/-1"><p style="margin:0">Mes premiers guides arrivent bientôt : choisir son quartier à Netanya, acheter depuis la France, frais et taxes, alyah.</p></div>'
 
 def carte_bien(x):
     vendu = x["statut"] == "vendu"
@@ -451,7 +451,6 @@ apropos = head("À propos de Chlomo Chemouny, conseiller immobilier à Netanya",
       <h2>Deux alyah, un seul sentiment : être arrivé chez moi</h2>
       <p>Je suis arrivé en Israël à l'âge de 4 ans, en 1991. En 2003, je suis retourné en France. En 2016, j'ai fait une nouvelle alyah. Cette fois, j'ai ressenti que j'étais arrivé chez moi.</p>
       <p>J'ai donc vécu en Israël, puis en France, puis de nouveau en Israël. Quand une famille me dit qu'elle hésite, qu'elle a peur de la langue, de la banque ou des démarches, je comprends ce qu'elle ressent, parce que j'ai connu les deux côtés.</p>
-      <p><span class="a-completer">[À COMPLÉTER PAR CHLOMO (facultatif) : une ou deux phrases vraies sur ce qui t'a amené à l'immobilier, et depuis quand tu fais ce métier. Sinon, on supprime cette ligne.]</span></p>
 
       <h2>Ce que je fais aujourd'hui</h2>
       <p>Je suis conseiller immobilier à Netanya, au sein de {UNITY}. J'accompagne les francophones qui achètent, vendent ou louent à Netanya et dans les environs, en Israël comme depuis l'étranger.</p>
@@ -536,7 +535,7 @@ for a in ARTICLES:
 
       <section class="article-cta" aria-labelledby="cta-{slug(a["court"])}">
         <h2 id="cta-{slug(a["court"])}">On en parle ensemble ?</h2>
-        <p>Téléphone et WhatsApp : <a href="tel:{TEL}">{TEL_AFF}</a> · <a href="{WA}" rel="noopener" target="_blank">WhatsApp</a> · <a href="{EMAIL_LIEN}">{EMAIL_AFF}</a></p>
+        <p>Téléphone et WhatsApp : <a href="tel:{TEL}">{TEL_AFF}</a> · <a href="{WA}" rel="noopener" target="_blank">WhatsApp</a></p>
       </section>
       <aside class="signature-article" aria-label="Signature de Chlomo Chemouny">
         {SIGNATURE}
@@ -591,7 +590,6 @@ contact = head("Contacter Chlomo Chemouny, conseiller immobilier à Netanya",
       <ul class="coordonnees">
         <li>{ICO["tel"]}<span>Téléphone et WhatsApp : <a href="tel:{TEL}">{TEL_AFF}</a><br><span class="discret">Depuis l'étranger : {TEL_INTL}</span></span></li>
         <li>{ICO["wa"]}<a href="{WA}" rel="noopener" target="_blank">Écrire sur WhatsApp</a></li>
-        <li>{ICO["mail"]}<a href="{EMAIL_LIEN}">{EMAIL_AFF}</a></li>
         <li>{ICO["tel"]}<a href="/chlomo-chemouny.vcf" download>Enregistrer mon contact dans votre téléphone</a></li>
         <li>{ICO["pin"]}<span>Bureau : {BUREAU} · sur rendez-vous</span></li>
       </ul>
@@ -621,7 +619,7 @@ mentions = head("Mentions légales et confidentialité | Chlomo Chemouny",
   crumbs=[("Accueil", "/"), ("Mentions légales", "/mentions-legales/")]) + header("") + heros("", "Mentions légales et confidentialité") + f'''
 <section class="section"><div class="conteneur etroit texte-long">
   <h2>Éditeur du site</h2>
-  <p>Chlomo Chemouny, conseiller immobilier, Netanya, Israël. Licence de courtier n° {LICENCE} (<a href="{REG}" rel="noopener" target="_blank">registre officiel</a>). Activité exercée au sein de {UNITY}. Téléphone : {TEL_AFF}. E-mail : {EMAIL_AFF}.</p>
+  <p>Chlomo Chemouny, conseiller immobilier, Netanya, Israël. Licence de courtier n° {LICENCE} (<a href="{REG}" rel="noopener" target="_blank">registre officiel</a>). Activité exercée au sein de {UNITY}. Téléphone : {TEL_AFF}.</p>
   <h2>Hébergement</h2>
   <p>Site hébergé par Netlify, Inc. (netlify.com).</p>
   <h2>Informations générales</h2>

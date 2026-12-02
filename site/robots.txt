@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /merci/
 
-Sitemap: https://chlomo-chemouny.netlify.app/sitemap.xml
+Sitemap: https://site-chlomoimmo.netlify.app/sitemap.xml
