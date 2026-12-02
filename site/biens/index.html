@@ -149,16 +149,11 @@
   </div>
 </header>
 <main id="contenu">
-<section class="heros">
-  <svg class="ligne-cote" viewBox="0 0 1440 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
-  <g fill="none" stroke="#B69A6B" stroke-width="1">
-    <circle cx="1180" cy="120" r="46" opacity=".35"/>
-    <path d="M0 250 H1440" opacity=".45"/>
-    <path d="M0 272 C120 266 240 278 360 272 S600 266 720 272 960 278 1080 272 1320 266 1440 272" opacity=".3"/>
-    <path d="M0 296 C140 290 260 302 400 296 S640 290 780 296 1020 302 1160 296 1360 290 1440 296" opacity=".22"/>
-    <path d="M0 322 C160 316 300 328 460 322 S720 316 880 322 1120 328 1280 322 1440 316 1440 322" opacity=".15"/>
-  </g>
-</svg>
+<section class="heros heros-avec-photo">
+  <picture class="fond-photo">
+    <source srcset="/images/netanya-vue-balcon-1000.webp 1000w, /images/netanya-vue-balcon-2000.webp 2000w" sizes="100vw" type="image/webp">
+    <img src="/images/netanya-vue-balcon-1000.jpg" alt="Vue sur la mer et les immeubles de Netanya depuis un balcon en hauteur" width="1000" height="560" fetchpriority="high">
+  </picture>
   <div class="conteneur">
     <span class="surtitre">Biens à Netanya</span>
     <h1>Une sélection de biens à vendre</h1>
@@ -254,7 +249,11 @@
     <div class="groupe-btn"><a class="btn btn-violet" href="https://unityrealestategroup.com/fr/status/%d7%9c%d7%9e%d7%9b%d7%99%d7%a8%d7%94/" rel="noopener" target="_blank">Voir tous les autres biens</a><a class="btn btn-contour-violet" href="https://wa.me/972535333122?text=Bonjour%20Chlomo%2C%20je%20vous%20%C3%A9cris%20depuis%20votre%20site%20internet.%20J%27aimerais%20avoir%20des%20renseignements." rel="noopener" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20l1.2-3.7A8.5 8.5 0 1 1 20 11.5z"/><path d="M9 8.8c0 3 2.2 5.4 5.2 5.9l1-1.3-1.7-.9-.8.7c-1-.5-1.8-1.3-2.2-2.3l.7-.8-.8-1.7-1.3.9"/></svg> Je cherche autre chose</a></div>
   </div>
 </section>
-<section class="section section-violette" aria-labelledby="cta-titre">
+<section class="section section-violette cta-photo" aria-labelledby="cta-titre">
+  <picture class="fond-photo">
+    <source srcset="/images/netanya-coucher-soleil-1000.webp 1000w, /images/netanya-coucher-soleil-2000.webp 2000w" sizes="100vw" type="image/webp">
+    <img src="/images/netanya-coucher-soleil-1000.jpg" alt="Coucher de soleil sur la mer depuis le front de mer de Netanya" width="1000" height="560" loading="lazy" decoding="async">
+  </picture>
   <div class="conteneur centre">
     <h2 id="cta-titre">On en parle ensemble ?</h2>
     <div class="tiret" aria-hidden="true"></div>

@@ -212,7 +212,8 @@ def footer():
 '''
 
 def cta(titre="On en parle ensemble ?", texte="Dites-moi où vous en êtes : ville de résidence, projet, calendrier. Je vous réponds en français, par téléphone ou WhatsApp."):
-    return f'''<section class="section section-violette" aria-labelledby="cta-titre">
+    return f'''<section class="section section-violette cta-photo" aria-labelledby="cta-titre">
+  {photo_fond("netanya-coucher-soleil", "Coucher de soleil sur la mer depuis le front de mer de Netanya")}
   <div class="conteneur centre">
     <h2 id="cta-titre">{titre}</h2>
     <div class="tiret" aria-hidden="true"></div>
@@ -236,9 +237,18 @@ LIGNE_COTE = '''<svg class="ligne-cote" viewBox="0 0 1440 360" preserveAspectRat
   </g>
 </svg>'''
 
-def heros(surtitre, h1, texte="", extra=""):
-    return f'''<section class="heros">
-  {LIGNE_COTE}
+def photo_fond(nom, alt, eager=False):
+    load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
+    return f'''<picture class="fond-photo">
+    <source srcset="/images/{nom}-1000.webp 1000w, /images/{nom}-2000.webp 2000w" sizes="100vw" type="image/webp">
+    <img src="/images/{nom}-1000.jpg" alt="{alt}" width="1000" height="560" {load}>
+  </picture>'''
+
+def heros(surtitre, h1, texte="", extra="", photo=None):
+    fond = photo_fond(photo[0], photo[1], eager=True) if photo else ""
+    cls = "heros heros-avec-photo" if photo else "heros"
+    return f'''<section class="{cls}">
+  {fond}
   <div class="conteneur">
     {f'<span class="surtitre">{surtitre}</span>' if surtitre else ''}
     <h1>{h1}</h1>
@@ -292,26 +302,19 @@ NOTE_PRIX = f'<p class="note-prix">Prix vérifiés le {BIENS["verifie_le_aff"]}.
 # ================================================================ ACCUEIL
 accueil = head("Chlomo Chemouny, conseiller immobilier francophone à Netanya",
   "Conseiller immobilier francophone à Netanya (Unity Real Estate Group). J'accompagne les francophones qui achètent, vendent ou louent, en Israël ou depuis l'étranger.", "/") + header("accueil") + f'''
-<section class="heros heros-accueil">
-  {LIGNE_COTE}
-  <div class="conteneur heros-grille">
+<section class="heros heros-avec-photo heros-accueil">
+  {photo_fond("netanya-front-de-mer", "Vue aérienne du front de mer de Netanya, la plage et la place du Kikar", eager=True)}
+  <div class="conteneur">
     <div class="heros-texte">
       <span class="surtitre">Netanya · Israël</span>
       <h1><span class="leger">Conseiller immobilier francophone</span> <span class="or">à Netanya</span></h1>
       <div class="filet-or" aria-hidden="true"></div>
       <p class="heros-accroche">J'accompagne les francophones qui achètent, vendent ou louent à Netanya et dans les environs. Que vous viviez déjà en Israël, que vous prépariez votre alyah ou que vous réfléchissiez depuis la France, je vous explique chaque étape en français.</p>
       <div class="groupe-btn">
-        <a class="btn btn-or" href="/contact/">Parlons de votre projet</a>
+        <a class="btn btn-or" href="/biens/">Voir les biens</a>
         <a class="btn btn-contour-or" href="{WA}" rel="noopener" target="_blank">{ICO["wa"]} WhatsApp</a>
       </div>
     </div>
-    <figure class="arche">
-      <picture>
-        <source srcset="/images/chlomo-chemouny-480.webp 480w, /images/chlomo-chemouny-800.webp 800w" sizes="(min-width: 900px) 420px, 80vw" type="image/webp">
-        <img src="/images/chlomo-chemouny-800.jpg" alt="Chlomo Chemouny, conseiller immobilier francophone à Netanya" width="800" height="800" fetchpriority="high">
-      </picture>
-      <figcaption>Chlomo Chemouny<span class="nom-he" lang="he" dir="rtl">שלמה שמעוני</span></figcaption>
-    </figure>
   </div>
 </section>
 
@@ -368,7 +371,11 @@ accueil = head("Chlomo Chemouny, conseiller immobilier francophone à Netanya",
 </section>
 
 <section class="section" aria-labelledby="pourquoi-titre">
-  <div class="conteneur etroit">
+  <div class="conteneur deux-colonnes">
+    <figure class="photo-cadre">
+      <picture><source srcset="/images/netanya-falaise-1000.webp" type="image/webp"><img src="/images/netanya-falaise-1000.jpg" alt="La mer à Netanya vue depuis la promenade en haut de la falaise" width="1000" height="750" loading="lazy" decoding="async"></picture>
+    </figure>
+    <div>
     <span class="surtitre">Pourquoi un conseiller francophone</span>
     <h2 id="pourquoi-titre">Comprendre chaque étape, dans votre langue</h2>
     <div class="tiret" aria-hidden="true"></div>
@@ -380,6 +387,7 @@ accueil = head("Chlomo Chemouny, conseiller immobilier francophone à Netanya",
       <li>Des explications claires sur les frais, les démarches et les points de vigilance, sans promesse irréaliste.</li>
       <li>Après l'achat : remise des clés, démarches (compteurs, mairie), gestion et mise en location si vous le souhaitez.</li>
     </ul>
+    </div>
   </div>
 </section>
 
@@ -395,12 +403,16 @@ accueil = head("Chlomo Chemouny, conseiller immobilier francophone à Netanya",
 
 <section class="section section-nuit" aria-labelledby="qui-titre">
   <div class="conteneur citation-grille">
-    <figure class="citation">
-      <blockquote><p id="qui-titre">« Deux alyah, un seul sentiment : être arrivé chez moi. »</p></blockquote>
-      <figcaption>Chlomo Chemouny</figcaption>
-    </figure>
+    <picture class="portrait-nuit">
+      <source srcset="/images/chlomo-chemouny-480.webp 480w, /images/chlomo-chemouny-800.webp 800w" sizes="(min-width: 900px) 380px, 80vw" type="image/webp">
+      <img src="/images/chlomo-chemouny-800.jpg" alt="Chlomo Chemouny, conseiller immobilier francophone à Netanya" width="800" height="800" loading="lazy" decoding="async">
+    </picture>
     <div>
-      <p>Je suis arrivé en Israël à l'âge de 4 ans, en 1991. J'y ai vécu, puis je suis retourné en France en 2003, avant de faire une nouvelle alyah en 2016. Cette fois, j'ai eu le sentiment d'être arrivé chez moi. Je connais donc le chemin que beaucoup de mes clients s'apprêtent à faire.</p>
+      <figure class="citation">
+        <blockquote><p id="qui-titre">« Deux alyah, un seul sentiment : être arrivé chez moi. »</p></blockquote>
+        <figcaption>Chlomo Chemouny</figcaption>
+      </figure>
+      <p style="margin-top:1.75rem">Je suis arrivé en Israël à l'âge de 4 ans, en 1991. J'y ai vécu, puis je suis retourné en France en 2003, avant de faire une nouvelle alyah en 2016. Cette fois, j'ai eu le sentiment d'être arrivé chez moi. Je connais donc le chemin que beaucoup de mes clients s'apprêtent à faire.</p>
       <p><a class="lien-or" href="/a-propos/">Lire mon parcours →</a></p>
     </div>
   </div>
@@ -413,7 +425,7 @@ biens_ld = {"@context": "https://schema.org", "@type": "CollectionPage", "url": 
 page_biens = head("Appartements et penthouses à vendre à Netanya | Chlomo Chemouny",
   "Une sélection d'appartements, mini-penthouses et penthouses à vendre à Netanya : Ramat Hen, Ir Yamim, Agamim, Nof HaTayelet, Park HaYam. Accompagnement en français.",
   "/biens/", extra=[biens_ld], crumbs=[("Accueil", "/"), ("Biens", "/biens/")]) + header("biens") + heros("Biens à Netanya", "Une sélection de biens à vendre",
-  "Appartements, mini-penthouses et penthouses que je suis à Netanya. Pour chaque bien, je vous réponds en français : visite, quartier, budget réel.") + f'''
+  "Appartements, mini-penthouses et penthouses que je suis à Netanya. Pour chaque bien, je vous réponds en français : visite, quartier, budget réel.", photo=("netanya-vue-balcon", "Vue sur la mer et les immeubles de Netanya depuis un balcon en hauteur")) + f'''
 <section class="section">
   <div class="conteneur">
     <div class="grille grille-3">{CARTES_BIENS}</div>
@@ -431,7 +443,7 @@ apropos_ld = {"@context": "https://schema.org", "@type": "ProfilePage", "url": S
                  "worksFor": {"@type": "Organization", "name": UNITY, "url": UNITY_URL}, "sameAs": [FB, IG]}}
 apropos = head("À propos de Chlomo Chemouny, conseiller immobilier à Netanya",
   "Mon parcours : alyah en 1991, retour en France, nouvelle alyah en 2016. Aujourd'hui conseiller immobilier francophone à Netanya, licence n° 3212993.",
-  "/a-propos/", extra=[apropos_ld], crumbs=[("Accueil", "/"), ("À propos", "/a-propos/")]) + header("apropos") + heros("À propos", "Mon parcours") + f'''
+  "/a-propos/", extra=[apropos_ld], crumbs=[("Accueil", "/"), ("À propos", "/a-propos/")]) + header("apropos") + heros("À propos", "Mon parcours", photo=("netanya-falaise", "La mer à Netanya vue depuis la promenade en haut de la falaise")) + f'''
 <section class="section">
   <div class="conteneur apropos-grille">
     <div>
@@ -557,7 +569,7 @@ for a in ARTICLES:
 contact = head("Contacter Chlomo Chemouny, conseiller immobilier à Netanya",
   "Parlez-moi de votre projet à Netanya : achat, vente, location ou investissement. Réponse en français par téléphone, WhatsApp ou e-mail.",
   "/contact/", extra=[{"@context": "https://schema.org", "@type": "ContactPage", "url": SITE + "/contact/", "inLanguage": "fr", "about": {"@id": SITE + "/#agent"}}],
-  crumbs=[("Accueil", "/"), ("Contact", "/contact/")]) + header("contact") + heros("Contact", "Contact", "Parlez-moi de votre projet. Je vous réponds en français.") + f'''
+  crumbs=[("Accueil", "/"), ("Contact", "/contact/")]) + header("contact") + heros("Contact", "Contact", "Parlez-moi de votre projet. Je vous réponds en français.", photo=("netanya-coucher-soleil", "Coucher de soleil sur la mer depuis le front de mer de Netanya")) + f'''
 <section class="section">
   <div class="conteneur contact-grille">
     <div>

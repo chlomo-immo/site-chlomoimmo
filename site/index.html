@@ -121,34 +121,22 @@
 </header>
 <main id="contenu">
 
-<section class="heros heros-accueil">
-  <svg class="ligne-cote" viewBox="0 0 1440 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
-  <g fill="none" stroke="#B69A6B" stroke-width="1">
-    <circle cx="1180" cy="120" r="46" opacity=".35"/>
-    <path d="M0 250 H1440" opacity=".45"/>
-    <path d="M0 272 C120 266 240 278 360 272 S600 266 720 272 960 278 1080 272 1320 266 1440 272" opacity=".3"/>
-    <path d="M0 296 C140 290 260 302 400 296 S640 290 780 296 1020 302 1160 296 1360 290 1440 296" opacity=".22"/>
-    <path d="M0 322 C160 316 300 328 460 322 S720 316 880 322 1120 328 1280 322 1440 316 1440 322" opacity=".15"/>
-  </g>
-</svg>
-  <div class="conteneur heros-grille">
+<section class="heros heros-avec-photo heros-accueil">
+  <picture class="fond-photo">
+    <source srcset="/images/netanya-front-de-mer-1000.webp 1000w, /images/netanya-front-de-mer-2000.webp 2000w" sizes="100vw" type="image/webp">
+    <img src="/images/netanya-front-de-mer-1000.jpg" alt="Vue aérienne du front de mer de Netanya, la plage et la place du Kikar" width="1000" height="560" fetchpriority="high">
+  </picture>
+  <div class="conteneur">
     <div class="heros-texte">
       <span class="surtitre">Netanya · Israël</span>
       <h1><span class="leger">Conseiller immobilier francophone</span> <span class="or">à Netanya</span></h1>
       <div class="filet-or" aria-hidden="true"></div>
       <p class="heros-accroche">J'accompagne les francophones qui achètent, vendent ou louent à Netanya et dans les environs. Que vous viviez déjà en Israël, que vous prépariez votre alyah ou que vous réfléchissiez depuis la France, je vous explique chaque étape en français.</p>
       <div class="groupe-btn">
-        <a class="btn btn-or" href="/contact/">Parlons de votre projet</a>
+        <a class="btn btn-or" href="/biens/">Voir les biens</a>
         <a class="btn btn-contour-or" href="https://wa.me/972535333122?text=Bonjour%20Chlomo%2C%20je%20vous%20%C3%A9cris%20depuis%20votre%20site%20internet.%20J%27aimerais%20avoir%20des%20renseignements." rel="noopener" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20l1.2-3.7A8.5 8.5 0 1 1 20 11.5z"/><path d="M9 8.8c0 3 2.2 5.4 5.2 5.9l1-1.3-1.7-.9-.8.7c-1-.5-1.8-1.3-2.2-2.3l.7-.8-.8-1.7-1.3.9"/></svg> WhatsApp</a>
       </div>
     </div>
-    <figure class="arche">
-      <picture>
-        <source srcset="/images/chlomo-chemouny-480.webp 480w, /images/chlomo-chemouny-800.webp 800w" sizes="(min-width: 900px) 420px, 80vw" type="image/webp">
-        <img src="/images/chlomo-chemouny-800.jpg" alt="Chlomo Chemouny, conseiller immobilier francophone à Netanya" width="800" height="800" fetchpriority="high">
-      </picture>
-      <figcaption>Chlomo Chemouny<span class="nom-he" lang="he" dir="rtl">שלמה שמעוני</span></figcaption>
-    </figure>
   </div>
 </section>
 
@@ -234,7 +222,11 @@
 </section>
 
 <section class="section" aria-labelledby="pourquoi-titre">
-  <div class="conteneur etroit">
+  <div class="conteneur deux-colonnes">
+    <figure class="photo-cadre">
+      <picture><source srcset="/images/netanya-falaise-1000.webp" type="image/webp"><img src="/images/netanya-falaise-1000.jpg" alt="La mer à Netanya vue depuis la promenade en haut de la falaise" width="1000" height="750" loading="lazy" decoding="async"></picture>
+    </figure>
+    <div>
     <span class="surtitre">Pourquoi un conseiller francophone</span>
     <h2 id="pourquoi-titre">Comprendre chaque étape, dans votre langue</h2>
     <div class="tiret" aria-hidden="true"></div>
@@ -246,6 +238,7 @@
       <li>Des explications claires sur les frais, les démarches et les points de vigilance, sans promesse irréaliste.</li>
       <li>Après l'achat : remise des clés, démarches (compteurs, mairie), gestion et mise en location si vous le souhaitez.</li>
     </ul>
+    </div>
   </div>
 </section>
 
@@ -261,17 +254,25 @@
 
 <section class="section section-nuit" aria-labelledby="qui-titre">
   <div class="conteneur citation-grille">
-    <figure class="citation">
-      <blockquote><p id="qui-titre">« Deux alyah, un seul sentiment : être arrivé chez moi. »</p></blockquote>
-      <figcaption>Chlomo Chemouny</figcaption>
-    </figure>
+    <picture class="portrait-nuit">
+      <source srcset="/images/chlomo-chemouny-480.webp 480w, /images/chlomo-chemouny-800.webp 800w" sizes="(min-width: 900px) 380px, 80vw" type="image/webp">
+      <img src="/images/chlomo-chemouny-800.jpg" alt="Chlomo Chemouny, conseiller immobilier francophone à Netanya" width="800" height="800" loading="lazy" decoding="async">
+    </picture>
     <div>
-      <p>Je suis arrivé en Israël à l'âge de 4 ans, en 1991. J'y ai vécu, puis je suis retourné en France en 2003, avant de faire une nouvelle alyah en 2016. Cette fois, j'ai eu le sentiment d'être arrivé chez moi. Je connais donc le chemin que beaucoup de mes clients s'apprêtent à faire.</p>
+      <figure class="citation">
+        <blockquote><p id="qui-titre">« Deux alyah, un seul sentiment : être arrivé chez moi. »</p></blockquote>
+        <figcaption>Chlomo Chemouny</figcaption>
+      </figure>
+      <p style="margin-top:1.75rem">Je suis arrivé en Israël à l'âge de 4 ans, en 1991. J'y ai vécu, puis je suis retourné en France en 2003, avant de faire une nouvelle alyah en 2016. Cette fois, j'ai eu le sentiment d'être arrivé chez moi. Je connais donc le chemin que beaucoup de mes clients s'apprêtent à faire.</p>
       <p><a class="lien-or" href="/a-propos/">Lire mon parcours →</a></p>
     </div>
   </div>
 </section>
-<section class="section section-violette" aria-labelledby="cta-titre">
+<section class="section section-violette cta-photo" aria-labelledby="cta-titre">
+  <picture class="fond-photo">
+    <source srcset="/images/netanya-coucher-soleil-1000.webp 1000w, /images/netanya-coucher-soleil-2000.webp 2000w" sizes="100vw" type="image/webp">
+    <img src="/images/netanya-coucher-soleil-1000.jpg" alt="Coucher de soleil sur la mer depuis le front de mer de Netanya" width="1000" height="560" loading="lazy" decoding="async">
+  </picture>
   <div class="conteneur centre">
     <h2 id="cta-titre">On en parle ensemble ?</h2>
     <div class="tiret" aria-hidden="true"></div>

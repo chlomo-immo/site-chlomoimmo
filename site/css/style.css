@@ -319,3 +319,53 @@ h2 { font-weight: 600; font-size: clamp(1.7rem, 3.6vw, 2.5rem); }
 .titre-horaires { font-size: 1rem; margin-top: 1.25rem; }
 .horaires { list-style: none; padding: 0; margin: 0 0 1.5rem; }
 .horaires li { display: flex; justify-content: space-between; gap: 1rem; padding: .55rem 0; border-bottom: 1px solid var(--bord); font-size: .95rem; }
+
+/* =========================================================
+   Version 2 : vraies photos, aplats unis, moins d'effets
+   ========================================================= */
+.ligne-cote { display: none; }
+.heros, .section-violette, .section-nuit, .bande-faits { background: #26215B; }
+.entete { background: #26215B; }
+
+/* Héros avec photo */
+.heros-avec-photo { position: relative; overflow: hidden; background: #1d1948; }
+.fond-photo, .fond-photo img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fond-photo img { object-fit: cover; }
+.heros-avec-photo::after, .cta-photo::after {
+  content: ""; position: absolute; inset: 0; z-index: 0;
+  background: linear-gradient(180deg, rgba(29,25,72,.55) 0%, rgba(29,25,72,.80) 100%);
+}
+@media (min-width: 900px) {
+  .heros-avec-photo::after { background: linear-gradient(90deg, rgba(29,25,72,.88) 0%, rgba(29,25,72,.62) 50%, rgba(29,25,72,.15) 100%); }
+}
+.heros-avec-photo > .conteneur, .cta-photo > .conteneur { position: relative; z-index: 1; }
+.heros-avec-photo { padding: 5rem 0 4.5rem; }
+.heros-accueil { min-height: 86vh; display: flex; align-items: flex-end; padding: 6rem 0 4rem; }
+@media (min-width: 900px) { .heros-accueil { align-items: center; min-height: calc(100vh - 70px); } }
+.heros-texte { max-width: 640px; }
+.heros-accueil h1 { text-shadow: 0 2px 24px rgba(0,0,0,.25); }
+
+/* CTA sur photo */
+.cta-photo { position: relative; overflow: hidden; }
+
+/* Typo plus calme : moins de capitales espacées */
+.surtitre { letter-spacing: .16em; }
+.nav a { letter-spacing: .08em; font-size: .78rem; }
+.btn { text-transform: none; letter-spacing: .01em; font-size: .95rem; border-radius: 2px; }
+.logo strong { letter-spacing: .08em; }
+.bande-faits span { letter-spacing: .14em; }
+
+/* Cartes de services sans icônes, filet or */
+.carte .icone { display: none; }
+.grille-4 .carte { border-top: 2px solid var(--or); }
+
+/* Deux colonnes avec photo */
+.deux-colonnes { display: grid; gap: 2.5rem; align-items: center; }
+@media (min-width: 900px) { .deux-colonnes { grid-template-columns: 1fr 1fr; gap: 4.5rem; } }
+.photo-cadre { margin: 0; position: relative; }
+.photo-cadre img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.photo-cadre::after { content: ""; position: absolute; inset: 16px -16px -16px 16px; border: 1px solid var(--or); z-index: -1; }
+@media (max-width: 899px) { .photo-cadre img { aspect-ratio: 4 / 3; } .photo-cadre::after { display: none; } }
+
+/* Portrait dans la section nuit */
+.portrait-nuit img { width: 100%; max-width: 380px; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 15%; margin: 0 auto; }
