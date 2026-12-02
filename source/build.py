@@ -678,6 +678,82 @@ write("/404", head("Page introuvable | Chlomo Chemouny", "Cette page n'existe pa
   heros("", "Page introuvable", "Cette page n'existe pas ou a été déplacée.",
         '<div class="groupe-btn"><a class="btn btn-or" href="/">Retour à l\'accueil</a><a class="btn btn-contour-or" href="/articles/">Voir les guides</a></div>') + footer())
 
+
+# ================================================================ CARTE DE VISITE DIGITALE (/carte/)
+WAZE = "https://waze.com/ul?q=" + "SOHO%20Mefi%205%20Netanya"
+def bouton(href, texte, he, icone="", ext=True, cls=""):
+    e = ' rel="noopener" target="_blank"' if ext else ""
+    return f'<a class="cv-btn {cls}" href="{href}"{e}>{icone}<span>{texte}<small lang="he" dir="rtl">{he}</small></span></a>'
+carte_html = f"""<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chlomo Chemouny · שלמה שמעוני – Carte de visite</title>
+<meta name="description" content="Carte de visite digitale de Chlomo Chemouny, conseiller immobilier francophone à Netanya, Unity Real Estate Group.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="{SITE}/carte/">
+<meta name="theme-color" content="#26215B">
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Chlomo Chemouny · שלמה שמעוני – Carte de visite">
+<meta property="og:description" content="Conseiller immobilier francophone à Netanya · יועץ נדל״ן בנתניה">
+<meta property="og:image" content="{SITE}/images/og-image.jpg">
+<meta property="og:url" content="{SITE}/carte/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Montserrat:wght@300;600;700&family=Heebo:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/carte.css">
+</head>
+<body>
+<main class="cv">
+  <div class="cv-fond" aria-hidden="true"><img src="/images/netanya-coucher-soleil-1000.jpg" alt=""></div>
+  <div class="cv-carte">
+    <img class="cv-logo" src="/images/logo-unity-or.png" alt="by Unity Real Estate Group" width="263" height="160">
+    <img class="cv-photo" src="/images/chlomo-chemouny-480.webp" alt="Chlomo Chemouny" width="480" height="480">
+    <h1><span lang="he" dir="rtl" class="cv-he">שלמה שמעוני</span>Chlomo Chemouny</h1>
+    <p class="cv-titre"><span lang="he" dir="rtl">יועץ נדל״ן</span> · Conseiller immobilier francophone</p>
+    <p class="cv-lieu">Netanya · {UNITY}</p>
+    <p class="cv-licence">Licence n° {LICENCE} · <span lang="he" dir="rtl">רישיון מס׳ {LICENCE}</span></p>
+
+    <div class="cv-actions">
+      {bouton("tel:" + TEL, "Appeler", "התקשרו", ICO["tel"], ext=False, cls="cv-principal")}
+      {bouton(WA, "WhatsApp", "וואטסאפ", ICO["wa"], cls="cv-principal")}
+      {bouton("/chlomo-chemouny.vcf", "Enregistrer mon contact", "שמירת איש קשר", ICO["maison"], ext=False)}
+      {bouton("/", "Mon site", "האתר שלי", "", ext=False)}
+      {bouton("/biens/", "Biens à vendre", "נכסים למכירה", "", ext=False)}
+      {bouton("/contact/", "Être rappelé", "חזרו אליי", "", ext=False)}
+      {bouton(IG, "Instagram", "אינסטגרם")}
+      {bouton(FB, "Facebook", "פייסבוק")}
+      {bouton(WAZE, "Itinéraire bureau (Waze)", "ניווט למשרד", ICO["pin"])}
+    </div>
+
+    <button class="cv-partager" type="button" id="partager">Partager ma carte · <span lang="he" dir="rtl">שיתוף הכרטיס</span></button>
+
+    <div class="cv-infos">
+      <p><strong>{TEL_AFF}</strong> · {TEL_INTL}</p>
+      <p>{BUREAU} · sur rendez-vous</p>
+      <p>Dim.–jeu. 8 h–20 h 30 · Ven. 8 h–12 h</p>
+    </div>
+    <img class="cv-signature" src="/images/signature-chlomo-unity.png" alt="Chlomo Chemouny, conseiller immobilier francophone, Netanya, by Unity Real Estate Group" width="731" height="160" loading="lazy">
+  </div>
+</main>
+<script>
+{{
+  const b = document.getElementById('partager');
+  b.addEventListener('click', async () => {{
+    const data = {{ title: 'Chlomo Chemouny – Conseiller immobilier à Netanya', url: location.href }};
+    try {{
+      if (navigator.share) {{ await navigator.share(data); }}
+      else {{ await navigator.clipboard.writeText(location.href); b.textContent = 'Lien copié ✓'; }}
+    }} catch (e) {{}}
+  }});
+}}
+</script>
+</body>
+</html>
+"""
+write("/carte/", carte_html)
+
 # ================================================================ carte de contact (vCard)
 open(f"{OUT}/chlomo-chemouny.vcf", "w", newline="\r\n").write(f"""BEGIN:VCARD
 VERSION:3.0

@@ -1,0 +1,30 @@
+/* Carte de visite digitale – chlomoimmo.com/carte/ */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-family: "Inter", system-ui, sans-serif; color: #fff; background: #1d1948; }
+[lang="he"] { font-family: "Heebo", "Inter", sans-serif; }
+.cv { position: relative; min-height: 100vh; display: flex; justify-content: center; padding: 2rem 1rem 3rem; overflow: hidden; }
+.cv-fond { position: absolute; inset: 0; }
+.cv-fond img { width: 100%; height: 100%; object-fit: cover; opacity: .35; }
+.cv-fond::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(29,25,72,.92) 0%, rgba(29,25,72,.75) 60%, rgba(29,25,72,.9) 100%); }
+.cv-carte { position: relative; width: 100%; max-width: 440px; text-align: center; border: 1px solid rgba(182,154,107,.55); padding: 2rem 1.25rem 1.5rem; background: rgba(38,33,91,.55); }
+.cv-logo { height: 70px; width: auto; margin: 0 auto 1.25rem; display: block; }
+.cv-photo { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; object-position: 50% 15%; border: 3px solid #B69A6B; display: block; margin: 0 auto 1rem; background: #e6e9ee; }
+h1 { font-family: "Montserrat", sans-serif; font-weight: 600; font-size: 1.7rem; margin: 0; line-height: 1.25; }
+.cv-he { display: block; color: #B69A6B; font-size: 1.6rem; font-weight: 600; }
+.cv-titre { margin: .6rem 0 .2rem; font-size: 1rem; color: #e9e5f5; }
+.cv-lieu { margin: 0; font-size: .92rem; color: #C8B080; }
+.cv-licence { margin: .4rem 0 1.5rem; font-size: .8rem; color: #b3aecb; }
+.cv-actions { display: grid; gap: .6rem; }
+.cv-btn { display: flex; align-items: center; gap: .75rem; min-height: 56px; padding: .7rem 1rem; border: 1px solid rgba(182,154,107,.6); color: #fff; text-decoration: none; text-align: left; background: rgba(255,255,255,.04); }
+.cv-btn:hover, .cv-btn:focus-visible { background: rgba(182,154,107,.18); }
+.cv-btn svg { width: 22px; height: 22px; flex: none; color: #B69A6B; }
+.cv-btn span { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; width: 100%; font-weight: 600; }
+.cv-btn small { font-weight: 400; color: #cfc9e6; font-size: .9rem; }
+.cv-principal { background: #B69A6B; color: #26215B; border-color: #B69A6B; }
+.cv-principal svg, .cv-principal small { color: #26215B; }
+.cv-principal:hover { background: #C8B080; }
+.cv-partager { margin-top: 1rem; width: 100%; min-height: 48px; background: transparent; color: #C8B080; border: 1px dashed rgba(182,154,107,.7); font: inherit; font-weight: 600; cursor: pointer; }
+.cv-infos { margin-top: 1.5rem; font-size: .88rem; color: #dcd8ec; }
+.cv-infos p { margin: .3rem 0; }
+.cv-signature { width: 100%; max-width: 360px; margin: 1.5rem auto 0; display: block; }
+:focus-visible { outline: 3px solid #B69A6B; outline-offset: 2px; }
