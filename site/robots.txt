@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /merci/
+
+Sitemap: https://chlomo-chemouny.netlify.app/sitemap.xml
