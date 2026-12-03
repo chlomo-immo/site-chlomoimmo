@@ -120,3 +120,8 @@ h1 { margin: 0; font-size: 1.75rem; font-weight: 700; line-height: 1.2; }
 .cv-temos { align-items: flex-start; }
 
 .cv-slogan { margin: .35rem 0 0; font-style: italic; color: var(--violet); font-size: .95rem; }
+
+.cv-installer { display: flex; align-items: center; justify-content: center; gap: .6rem; width: 100%; margin-top: .65rem; min-height: 54px; border: 0; border-radius: 10px; background: var(--or); color: var(--violet); font: 600 1rem "Inter", sans-serif; cursor: pointer; }
+.cv-installer[hidden], .cv-astuce[hidden] { display: none; }
+.cv-installer img { border-radius: 50%; }
+.cv-astuce { margin: .65rem 0 0; font-size: .85rem; color: var(--doux); background: #fff; border-radius: 10px; padding: .7rem; }

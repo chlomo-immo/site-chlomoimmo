@@ -59,6 +59,8 @@
     <div class="cv-grille cv-grille-1"><a class="cv-btn" href="https://waze.com/ul?q=SOHO%20Mefi%205%20Netanya" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Itinéraire bureau</span></a></div>
 
     <a class="cv-enregistrer" href="/chlomo-chemouny.vcf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20a6.5 6.5 0 0 1 13 0M19 8v6M16 11h6"/></svg><span>Enregistrer le contact</span></a>
+    <button class="cv-installer" type="button" id="installer" hidden><img src="/images/carte/icone-192.png?v=3" alt="" width="28" height="28"><span>Ajouter ma carte sur mon écran</span></button>
+    <p class="cv-astuce" id="astuce-ios" hidden>Pour garder ma carte sur votre écran : touchez Partager, puis « Sur l’écran d’accueil ».</p>
   </section>
 
   <section class="cv-bloc">
@@ -183,6 +185,12 @@
   const q = document.getElementById('qr-bouton'), z = document.getElementById('qr');
   q.addEventListener('click', () => { z.hidden = !z.hidden; q.setAttribute('aria-expanded', String(!z.hidden)); });
   if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/carte/sw.js', { scope: '/carte/' }).catch(() => {}); }
+  const ib = document.getElementById('installer'); let dp = null;
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); dp = e; ib.hidden = false; });
+  ib.addEventListener('click', async () => { if (!dp) return; dp.prompt(); await dp.userChoice; dp = null; ib.hidden = true; });
+  window.addEventListener('appinstalled', () => { ib.hidden = true; });
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent), standalone = window.navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+  if (ios && !standalone) document.getElementById('astuce-ios').hidden = false;
 }
 </script>
 </body>

@@ -777,7 +777,7 @@ def temo_html(x, lg):
 
 T = {
  "fr": dict(
-  dir="ltr", hl="fr", chemin="/carte/", slogan="L'immobilier, c'est avant tout une histoire humaine.",
+  dir="ltr", hl="fr", chemin="/carte/", installer="Ajouter ma carte sur mon écran", astuce_ios="Pour garder ma carte sur votre écran : touchez Partager, puis « Sur l’écran d’accueil ».", slogan="L'immobilier, c'est avant tout une histoire humaine.",
   titre="Chlomo Chemouny · שלמה שמעוני – Carte de visite",
   desc="Carte de visite digitale de Chlomo Chemouny, conseiller immobilier francophone à Netanya, Unity Real Estate Group.",
   nom_haut="שלמה שמעוני", nom="Chlomo Chemouny", metier="Conseiller immobilier francophone · Netanya",
@@ -807,7 +807,7 @@ T = {
   qr_carte="Ma carte", qr_carte_p="Scannez pour ouvrir ma carte", qr_contact="Mon contact", qr_contact_p="Scannez pour m'enregistrer dans vos contacts",
   rdv="sur rendez-vous", horaires="Dim.–jeu. 8 h–20 h 30 · Ven. 8 h–12 h", bureau=BUREAU),
  "en": dict(
-  dir="ltr", hl="en", chemin="/carte/en/", slogan="Real estate is, above all, about people.",
+  dir="ltr", hl="en", chemin="/carte/en/", installer="Add my card to your home screen", astuce_ios="To keep my card on your screen: tap Share, then “Add to Home Screen”.", slogan="Real estate is, above all, about people.",
   titre="Chlomo Chemouny – Real estate advisor in Netanya – Business card",
   desc="Digital business card of Chlomo Chemouny, French-speaking real estate advisor in Netanya, Unity Real Estate Group.",
   nom_haut="שלמה שמעוני", nom="Chlomo Chemouny", metier="Real estate advisor · Netanya",
@@ -837,7 +837,7 @@ T = {
   qr_carte="My card", qr_carte_p="Scan to open my card", qr_contact="My contact", qr_contact_p="Scan to save me in your contacts",
   rdv="by appointment", horaires="Sun–Thu 8:00–20:30 · Fri 8:00–12:00", bureau="Unity Real Estate Group, 5 Mefi St, SOHO complex, Netanya"),
  "he": dict(
-  dir="rtl", hl="iw", chemin="/carte/he/", slogan='נדל"ן זה קודם כל אנשים.',
+  dir="rtl", hl="iw", chemin="/carte/he/", installer="הוסיפו את הכרטיס שלי למסך הבית", astuce_ios="כדי לשמור את הכרטיס במסך: לחצו על שיתוף ואז „הוספה למסך הבית”.", slogan='נדל"ן זה קודם כל אנשים.',
   titre="שלמה שמעוני – יועץ נדל״ן בנתניה – כרטיס ביקור",
   desc="כרטיס ביקור דיגיטלי של שלמה שמעוני, יועץ נדל״ן בנתניה, Unity Real Estate Group.",
   nom_haut="Chlomo Chemouny", nom="שלמה שמעוני", metier="יועץ נדל״ן · נתניה",
@@ -949,6 +949,8 @@ def carte_visite(lg):
     <div class="cv-grille cv-grille-1">{cvb(WAZE, ICO["pin"], t['itin'])}</div>
 
     <a class="cv-enregistrer" href="/chlomo-chemouny.vcf">{CVI["contact"]}<span>{t['enregistrer']}</span></a>
+    <button class="cv-installer" type="button" id="installer" hidden><img src="/images/carte/icone-192.png?v=3" alt="" width="28" height="28"><span>{t['installer']}</span></button>
+    <p class="cv-astuce" id="astuce-ios" hidden>{t['astuce_ios']}</p>
   </section>
 
   <section class="cv-bloc">
@@ -1042,6 +1044,12 @@ def carte_visite(lg):
   const q = document.getElementById('qr-bouton'), z = document.getElementById('qr');
   q.addEventListener('click', () => {{ z.hidden = !z.hidden; q.setAttribute('aria-expanded', String(!z.hidden)); }});
   if ('serviceWorker' in navigator) {{ navigator.serviceWorker.register('/carte/sw.js', {{ scope: '/carte/' }}).catch(() => {{}}); }}
+  const ib = document.getElementById('installer'); let dp = null;
+  window.addEventListener('beforeinstallprompt', e => {{ e.preventDefault(); dp = e; ib.hidden = false; }});
+  ib.addEventListener('click', async () => {{ if (!dp) return; dp.prompt(); await dp.userChoice; dp = null; ib.hidden = true; }});
+  window.addEventListener('appinstalled', () => {{ ib.hidden = true; }});
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent), standalone = window.navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+  if (ios && !standalone) document.getElementById('astuce-ios').hidden = false;
 }}
 </script>
 </body>
