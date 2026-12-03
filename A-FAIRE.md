@@ -20,4 +20,4 @@
 9. Barre Netlify : vérifier qu'elle disparaît une fois le site public.
 
 ## Régulier
-- Avis Google : tous les 6 mois, relire les nouveaux avis et changer ceux de la carte et du site s'il y en a de meilleurs ; mettre à jour la note et le nombre d'avis (NOTE_GOOGLE dans build.py). Prochaine revue : juin 2027.
+- Avis Google : vérifier de temps en temps (e-mails « nouvel avis » de Google dans Gmail, ou captures de Chlomo). Si un nouvel avis vaut le coup, PROPOSER à Chlomo de le mettre (il valide), puis mettre à jour la note et le nombre d'avis (NOTE_GOOGLE dans build.py). Revue complète au moins tous les 6 mois (prochaine : juin 2027).
