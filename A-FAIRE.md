@@ -25,3 +25,9 @@
 ## Crédits Netlify (formule gratuite : 300/mois, 15 par mise en ligne)
 - Regrouper les modifications : 8 à 10 mises en ligne max par mois. Pour un commit qui ne touche que des notes (A-FAIRE, CLAUDE.md), mettre [skip netlify] dans le message.
 - 3 déc. 2026 : il restait 30 crédits.
+
+## 3 déc. (12 h 20)
+- Slogan ajouté : accueil (« L'immobilier, c'est avant tout une histoire humaine. ») et carte FR/EN/HE.
+- Couverture Facebook finale centrée mise sur le profil (Drive : ARCHIVE – Site, carte et réseaux).
+- Fiche Google : site chlomoimmo.com, Instagram + page Facebook, description FR/HE (mot « ליווי » refusé par Google).
+- Reste : flux des biens de David ; articles fin janvier.

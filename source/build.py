@@ -316,6 +316,7 @@ accueil = head("Chlomo Chemouny, conseiller immobilier francophone à Netanya",
       <span class="surtitre">Netanya · Israël</span>
       <h1><span class="leger">Conseiller immobilier francophone</span> <span class="or">à Netanya</span></h1>
       <div class="filet-or" aria-hidden="true"></div>
+      <p class="heros-slogan">L'immobilier, c'est avant tout <em>une histoire humaine.</em></p>
       <p class="heros-accroche">J'accompagne les francophones qui achètent, vendent ou louent à Netanya et dans les environs. Que vous viviez déjà en Israël, que vous prépariez votre alyah ou que vous réfléchissiez depuis la France, je vous explique chaque étape en français.</p>
       <div class="groupe-btn">
         <a class="btn btn-or" href="/biens/">Voir les biens</a>
@@ -776,7 +777,7 @@ def temo_html(x, lg):
 
 T = {
  "fr": dict(
-  dir="ltr", hl="fr", chemin="/carte/",
+  dir="ltr", hl="fr", chemin="/carte/", slogan="L'immobilier, c'est avant tout une histoire humaine.",
   titre="Chlomo Chemouny · שלמה שמעוני – Carte de visite",
   desc="Carte de visite digitale de Chlomo Chemouny, conseiller immobilier francophone à Netanya, Unity Real Estate Group.",
   nom_haut="שלמה שמעוני", nom="Chlomo Chemouny", metier="Conseiller immobilier francophone · Netanya",
@@ -806,7 +807,7 @@ T = {
   qr_carte="Ma carte", qr_carte_p="Scannez pour ouvrir ma carte", qr_contact="Mon contact", qr_contact_p="Scannez pour m'enregistrer dans vos contacts",
   rdv="sur rendez-vous", horaires="Dim.–jeu. 8 h–20 h 30 · Ven. 8 h–12 h", bureau=BUREAU),
  "en": dict(
-  dir="ltr", hl="en", chemin="/carte/en/",
+  dir="ltr", hl="en", chemin="/carte/en/", slogan="Real estate is, above all, about people.",
   titre="Chlomo Chemouny – Real estate advisor in Netanya – Business card",
   desc="Digital business card of Chlomo Chemouny, French-speaking real estate advisor in Netanya, Unity Real Estate Group.",
   nom_haut="שלמה שמעוני", nom="Chlomo Chemouny", metier="Real estate advisor · Netanya",
@@ -836,7 +837,7 @@ T = {
   qr_carte="My card", qr_carte_p="Scan to open my card", qr_contact="My contact", qr_contact_p="Scan to save me in your contacts",
   rdv="by appointment", horaires="Sun–Thu 8:00–20:30 · Fri 8:00–12:00", bureau="Unity Real Estate Group, 5 Mefi St, SOHO complex, Netanya"),
  "he": dict(
-  dir="rtl", hl="iw", chemin="/carte/he/",
+  dir="rtl", hl="iw", chemin="/carte/he/", slogan='נדל"ן זה קודם כל אנשים.',
   titre="שלמה שמעוני – יועץ נדל״ן בנתניה – כרטיס ביקור",
   desc="כרטיס ביקור דיגיטלי של שלמה שמעוני, יועץ נדל״ן בנתניה, Unity Real Estate Group.",
   nom_haut="Chlomo Chemouny", nom="שלמה שמעוני", metier="יועץ נדל״ן · נתניה",
@@ -923,6 +924,7 @@ def carte_visite(lg):
     <p class="cv-he" lang="{'fr' if lg == 'he' else 'he'}" dir="{'ltr' if lg == 'he' else 'rtl'}">{t['nom_haut']}</p>
     <h1>{t['nom']}</h1>
     <p class="cv-titre">{t['metier']}</p>
+    <p class="cv-slogan">{t['slogan']}</p>
     <p class="cv-lieu" dir="ltr">{UNITY}</p>
     <p class="cv-licence">{t['licence']}</p>
     <a class="cv-note" href="{avis}" rel="noopener" target="_blank"><span class="cv-etoiles" aria-hidden="true">★★★★★</span> <span>{t['note']}</span></a>

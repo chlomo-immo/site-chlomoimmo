@@ -412,3 +412,6 @@ h2 { font-weight: 600; font-size: clamp(1.7rem, 3.6vw, 2.5rem); }
 .avis p { font-style: italic; flex: 1; }
 .avis footer { color: var(--violet); font-weight: 600; margin-top: .8rem; }
 .avis-trad { font-weight: 400; color: var(--doux); font-size: .85em; }
+
+.heros-slogan { font-style: italic; font-size: 1.15rem; margin: 0 0 .8rem; color: #fff; }
+.heros-slogan em { color: var(--or-clair); }

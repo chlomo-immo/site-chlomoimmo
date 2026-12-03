@@ -118,3 +118,5 @@ h1 { margin: 0; font-size: 1.75rem; font-weight: 700; line-height: 1.2; }
 .cv-faq summary::after { right: auto; inset-inline-end: 0; }
 .cv-trad { font-weight: 400; color: var(--doux); font-size: .8em; }
 .cv-temos { align-items: flex-start; }
+
+.cv-slogan { margin: .35rem 0 0; font-style: italic; color: var(--violet); font-size: .95rem; }
