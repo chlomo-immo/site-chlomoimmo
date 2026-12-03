@@ -14,7 +14,7 @@
 ## Par l'Agent Site Web (après le passage en public)
 4. Google Search Console + sitemap.
 5. Mots-clés et référencement de chaque page.
-6. Articles-guides (validés par Chlomo avant publication).
+6. Articles : rythme 2 par mois à partir de février 2027. Préparer 6 articles complets (photos + mots-clés) en décembre-janvier, avec 2-3 questions à Chlomo par article pour y mettre son expérience ; relecture et validation par Chlomo fin janvier. Search Console dès la publication du site.
 7. Mise à jour des prix et biens vendus (jusqu'au flux de David).
 8. Remplacer le lien de l'ancienne carte par chlomoimmo.com/carte/ partout (WhatsApp, Facebook, Instagram, signature e-mail).
 9. Barre Netlify : vérifier qu'elle disparaît une fois le site public.
