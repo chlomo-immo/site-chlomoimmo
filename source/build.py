@@ -684,12 +684,14 @@ WAZE = "https://waze.com/ul?q=" + "SOHO%20Mefi%205%20Netanya"
 def bouton(href, texte, he, icone="", ext=True, cls=""):
     e = ' rel="noopener" target="_blank"' if ext else ""
     return f'<a class="cv-btn {cls}" href="{href}"{e}>{icone}<span>{texte}<small lang="he" dir="rtl">{he}</small></span></a>'
-AVIS_GOOGLE = "https://www.google.co.il/search?q=%D7%91%D7%99%D7%A7%D7%95%D7%A8%D7%95%D7%AA+%D7%A2%D7%9C+%D7%A9%D7%9C%D7%9E%D7%94+%D7%A9%D7%9E%D7%A2%D7%95%D7%A0%D7%99+-+%D7%99%D7%95%D7%A2%D7%A5+%D7%A0%D7%93%D7%9C%22%D7%9F+%D7%A0%D7%AA%D7%A0%D7%99%D7%94"
+AVIS_GOOGLE = "https://www.google.co.il/search?q=%D7%91%D7%99%D7%A7%D7%95%D7%A8%D7%95%D7%AA+%D7%A2%D7%9C+%D7%A9%D7%9C%D7%9E%D7%94+%D7%A9%D7%9E%D7%A2%D7%95%D7%A0%D7%99+-+%D7%99%D7%95%D7%A2%D7%A5+%D7%A0%D7%93%D7%9C%22%D7%9F+%D7%A0%D7%AA%D7%A0%D7%99%D7%94&hl=fr"
 CATALOGUE_WA = "https://wa.me/c/972535333122"
 CLIENTS_ETRANGERS = "https://drive.google.com/file/d/1kDEkKb4OVfA8Wy7fwlsrc0_LcwAibeaK/view"
 WA_CARTE = "https://wa.me/972535333122?text=" + urllib.parse.quote("Bonjour Chlomo, je vous écris depuis votre carte de visite. J'aimerais avoir des renseignements.")
 _s = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"'
 CVI = {
+  "main": f'<svg {_s}><circle cx="9" cy="7.5" r="3"/><path d="M3 19a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.3"/><path d="M15.5 14.2A4.8 4.8 0 0 1 21.5 19"/></svg>',
+  "langues": f'<svg {_s}><path d="M4 5h16v10H9l-5 4z"/><path d="M8.5 9h7M8.5 12h4.5"/></svg>',
   "web": f'<svg {_s}><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>',
   "fb": f'<svg {_s}><path d="M14 8h2.5V4.5H14A4 4 0 0 0 10 8.5V11H7.5v3.5H10V21h3.5v-6.5H16l.5-3.5h-3V9a1 1 0 0 1 1-1z"/></svg>',
   "ig": f'<svg {_s}><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>',
@@ -704,8 +706,11 @@ CVI = {
 def cvb(href, ico, texte, ext=True):
     e = ' rel="noopener" target="_blank"' if ext else ""
     return f'<a class="cv-btn" href="{href}"{e}>{ico}<span>{texte}</span></a>'
-VENDUS = "\n".join(f'<figure class="cv-photo-bien"><img src="/images/carte/vendu-{i}.jpg" alt="Appartement vendu à Netanya, photo {i}" loading="lazy" width="457" height="456"><span class="cv-badge">Vendu</span></figure>' for i in range(1, 5))
-PRESTIGE = "\n".join(f'<figure class="cv-photo-bien"><img src="/images/carte/prestige-{i}.jpg" alt="Bien proposé par Chlomo Chemouny, photo {i}" loading="lazy" width="457" height="456"></figure>' for i in range(1, 7))
+def _slide(src, alt, badge=""):
+    b = '<span class="cv-badge">Vendu</span>' if badge else ""
+    return f'<figure class="cv-slide"><img src="{src}" alt="{alt}" loading="lazy">{b}</figure>'
+VENDUS = "\n".join(_slide(f"/images/carte/vendu-{i}.jpg", f"Appartement vendu à Netanya, photo {i}", "v") for i in range(1, 5))
+PRESTIGE = "\n".join([_slide(f"/images/carte/prestige-{i}.jpg", f"Bien proposé par Chlomo Chemouny, photo {i}") for i in range(1, 7)] + [_slide(f"/images/carte/bien-{i}.jpg", f"Appartement à Netanya, photo {i}") for i in range(1, 8)])
 TEMOIGNAGES = [
   ("Ronit Sela", "Nous avons rencontré une personne merveilleuse, sensible, qui parle d'égal à égal et très à l'écoute de nos besoins. J'ai ressenti son énergie positive et lui ai fait confiance immédiatement. Bien sûr, je n'ai pas été déçue et le premier appartement que nous avons vu m'a plu et je l'ai acheté. Je recommande vivement !!!"),
   ("Shlomit Faradian", "Un niveau au-dessus de tous les autres. Service aimable et professionnel qui tient compte à la fois des besoins des acheteurs et est très à l'écoute des vendeurs. En bref, quiconque cherche une bonne expérience d'achat ou de vente, je recommande vivement !"),
@@ -779,24 +784,25 @@ carte_html = f"""<!DOCTYPE html>
     <p>Je travaille de manière ciblée, rigoureuse et transparente : de l'analyse initiale et la vérification du bien à une négociation précise, jusqu'à une transaction claire et sécurisée.</p>
     <p>Je connais le marché local et les besoins des clients qui viennent de l'étranger. Je vous accompagne en français, en hébreu et en anglais. Parlez-moi de votre projet.</p>
     <ul class="cv-atouts">
-      <li><strong>Accompagnement personnel</strong><span>Un seul interlocuteur, du début à la fin</span></li>
-      <li><strong>Français · hébreu · anglais</strong><span>Pour vous et pour la partie israélienne</span></li>
-      <li><strong>Israël et étranger</strong><span>Visites vidéo, suivi à distance</span></li>
-      <li><strong>Neuf, ancien, commercial</strong><span>Achat, vente et location</span></li>
+      <li>{CVI["main"]}<strong>Accompagnement personnel</strong><span>Pour chaque client</span></li>
+      <li>{CVI["langues"]}<strong>Français, hébreu, anglais</strong><span>Dans votre langue</span></li>
+      <li>{CVI["monde"]}<strong>Israël et étranger</strong><span>Visites vidéo, suivi à distance</span></li>
+      <li>{CVI["maison"]}<strong>Le bien qui vous correspond</strong><span>Neuf, ancien, commercial</span></li>
     </ul>
   </section>
 
   <section class="cv-bloc">
     <h2>Mes propriétés</h2>
-    <div class="cv-galerie">
+    <div class="cv-carrousel">
 {PRESTIGE}
     </div>
+    <p class="cv-glisser">Faites glisser pour voir les photos →</p>
     <a class="cv-lien" href="/biens/">Voir la sélection et les prix →</a>
   </section>
 
   <section class="cv-bloc">
     <h2>Propriétés vendues</h2>
-    <div class="cv-galerie">
+    <div class="cv-carrousel">
 {VENDUS}
     </div>
   </section>
