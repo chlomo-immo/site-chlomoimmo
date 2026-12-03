@@ -260,6 +260,8 @@ def heros(surtitre, h1, texte="", extra="", photo=None):
 '''
 
 def write(path, content):
+    if path in ("/", "/biens/"):
+        content = content.replace("</body>", '<script src="/js/biens.js" defer></script>\n</body>', 1)
     full = os.path.join(OUT, "404.html") if path == "/404" else os.path.join(OUT, path.strip("/"), "index.html")
     os.makedirs(os.path.dirname(full), exist_ok=True)
     open(full, "w", encoding="utf-8").write(content)
@@ -427,11 +429,11 @@ accueil = head("Chlomo Chemouny, conseiller immobilier francophone à Netanya",
 <section class="section section-blanche" aria-labelledby="biens-titre">
   <div class="conteneur">
     <span class="surtitre">Biens à Netanya</span>
-    <h2 id="biens-titre"><span class="leger">Une sélection</span> de biens que je suis</h2>
+    <h2 id="biens-titre"><span class="leger">Ma sélection</span> de biens à vendre</h2>
     <div class="filet-or" aria-hidden="true"></div>
-    <div class="grille grille-3">{CARTES_BIENS_ACCUEIL}</div>
+    <div class="grille grille-3" id="biens-accueil">{CARTES_BIENS_ACCUEIL}</div>
     {NOTE_PRIX}
-    <div class="groupe-btn"><a class="btn btn-violet" href="/biens/">Voir la sélection complète</a><a class="btn btn-contour-violet" href="{BIENS["tous_les_biens"]}" rel="noopener" target="_blank">Voir tous les autres biens</a></div>
+    <div class="groupe-btn"><a class="btn btn-violet" href="/biens/">Voir tous les biens</a></div>
   </div>
 </section>
 
@@ -489,13 +491,13 @@ write("/", accueil)
 biens_ld = {"@context": "https://schema.org", "@type": "CollectionPage", "url": SITE + "/biens/", "name": "Sélection de biens à Netanya", "inLanguage": "fr"}
 page_biens = head("Appartements et penthouses à vendre à Netanya | Chlomo Chemouny",
   "Une sélection d'appartements, mini-penthouses et penthouses à vendre à Netanya : Ramat Hen, Ir Yamim, Agamim, Nof HaTayelet, Park HaYam. Accompagnement en français.",
-  "/biens/", extra=[biens_ld], crumbs=[("Accueil", "/"), ("Biens", "/biens/")]) + header("biens") + heros("Biens à Netanya", "Une sélection de biens à vendre",
-  "Appartements, mini-penthouses et penthouses que je suis à Netanya. Pour chaque bien, je vous réponds en français : visite, quartier, budget réel.", photo=("netanya-vue-balcon", "Vue sur la mer et les immeubles de Netanya depuis un balcon en hauteur")) + f'''
+  "/biens/", extra=[biens_ld], crumbs=[("Accueil", "/"), ("Biens", "/biens/")]) + header("biens") + heros("Biens à Netanya", "Ma sélection de biens à vendre",
+  "Appartements, penthouses et maisons que j’ai choisis à Netanya, pour tous les budgets. Pour chaque bien, je vous réponds en français : visite, quartier, budget réel.", photo=("netanya-vue-balcon", "Vue sur la mer et les immeubles de Netanya depuis un balcon en hauteur")) + f'''
 <section class="section">
   <div class="conteneur">
-    <div class="grille grille-3">{CARTES_BIENS}</div>
+    <div class="grille grille-3" id="biens-liste">{CARTES_BIENS}</div>
     {NOTE_PRIX}
-    <div class="groupe-btn"><a class="btn btn-violet" href="{BIENS["tous_les_biens"]}" rel="noopener" target="_blank">Voir tous les autres biens</a><a class="btn btn-contour-violet" href="{WA}" rel="noopener" target="_blank">{ICO["wa"]} Je cherche autre chose</a></div>
+    <div class="groupe-btn"><a class="btn btn-violet" href="{BIENS["tous_les_biens"]}" rel="noopener" target="_blank">Voir tous les biens de l’agence</a><a class="btn btn-contour" href="{WA}" rel="noopener" target="_blank">{ICO["wa"]} Je cherche autre chose</a></div>
   </div>
 </section>
 ''' + cta() + footer()
