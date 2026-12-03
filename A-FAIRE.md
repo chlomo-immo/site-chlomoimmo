@@ -7,12 +7,12 @@
 - Avis Google réels : 6 sur la carte, 3 sur l'accueil (Chantal, Isabelle, Anastasya).
 
 ## Avec Chlomo
-1. Rendre le site public (après son OK).
+1. FAIT 3 déc. : site public. Search Console validé (propriété domaine, TXT dans Netlify DNS), sitemap envoyé (6 pages).
 2. Flux des biens de David : David colle le texte dans son Claude, renvoie l'adresse du flux → relier le site (option B).
 3. Photos des articles : les proposer une par une, Chlomo valide.
 
 ## Par l'Agent Site Web (après le passage en public)
-4. Google Search Console + sitemap.
+4. Search Console : fait. Vérifier l'indexation dans quelques jours.
 5. Mots-clés et référencement de chaque page.
 6. Articles : rythme 2 par mois à partir de février 2027. Préparer 6 articles complets (photos + mots-clés) en décembre-janvier, avec 2-3 questions à Chlomo par article pour y mettre son expérience ; relecture et validation par Chlomo fin janvier. Search Console dès la publication du site.
 7. Mise à jour des prix et biens vendus (jusqu'au flux de David).
@@ -21,3 +21,7 @@
 
 ## Régulier
 - Avis Google : vérifier de temps en temps (e-mails « nouvel avis » de Google dans Gmail, ou captures de Chlomo). Si un nouvel avis vaut le coup, PROPOSER à Chlomo de le mettre (il valide), puis mettre à jour la note et le nombre d'avis (NOTE_GOOGLE dans build.py). Revue complète au moins tous les 6 mois (prochaine : juin 2027).
+
+## Crédits Netlify (formule gratuite : 300/mois, 15 par mise en ligne)
+- Regrouper les modifications : 8 à 10 mises en ligne max par mois. Pour un commit qui ne touche que des notes (A-FAIRE, CLAUDE.md), mettre [skip netlify] dans le message.
+- 3 déc. 2026 : il restait 30 crédits.
