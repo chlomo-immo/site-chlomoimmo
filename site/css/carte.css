@@ -87,3 +87,11 @@ h1 { margin: 0; font-size: 1.75rem; font-weight: 700; line-height: 1.2; }
 .cv-sig-trait { width: 60px; height: 1px; background: rgba(182,154,107,.6); }
 .cv-sig-unity { width: 124px; height: auto; }
 :focus-visible { outline: 3px solid var(--or); outline-offset: 2px; }
+
+.cv-choix { border: 0; padding: 0; margin: 0 0 .9rem; display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.cv-choix legend { font-weight: 600; font-size: .9rem; color: var(--violet); margin-bottom: .4rem; padding: 0; }
+.cv-choix label { margin: 0; }
+.cv-choix input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.cv-choix span { display: flex; align-items: center; justify-content: center; min-height: 48px; border: 1.5px solid #d8d2c4; border-radius: 8px; background: #fff; color: var(--violet); font-weight: 600; cursor: pointer; }
+.cv-choix input:checked + span { background: var(--violet); border-color: var(--violet); color: #fff; }
+.cv-choix input:focus-visible + span { outline: 3px solid var(--or); outline-offset: 2px; }

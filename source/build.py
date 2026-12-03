@@ -821,14 +821,20 @@ carte_html = f"""<!DOCTYPE html>
   </section>
 
   <section class="cv-bloc">
-    <h2>Vous cherchez un bien ?</h2>
-    <p>Laissez vos coordonnées : je vous rappelle avec des biens adaptés à votre recherche.</p>
+    <h2>Acheter ou vendre ? Parlons-en</h2>
+    <p>Laissez vos coordonnées : je vous rappelle rapidement pour parler de votre projet.</p>
     <form class="cv-form" name="carte" method="POST" action="/merci/" data-netlify="true" netlify-honeypot="bot-field">
       <input type="hidden" name="form-name" value="carte">
       <p hidden><label>Ne pas remplir <input name="bot-field"></label></p>
+      <fieldset class="cv-choix"><legend>Votre projet</legend>
+        <label><input type="radio" name="projet" value="Acheter" required><span>Acheter</span></label>
+        <label><input type="radio" name="projet" value="Vendre"><span>Vendre</span></label>
+        <label><input type="radio" name="projet" value="Louer / mettre en location"><span>Louer</span></label>
+        <label><input type="radio" name="projet" value="Investir"><span>Investir</span></label>
+      </fieldset>
       <label>Nom et prénom<input name="nom" autocomplete="name" required></label>
       <label>Téléphone (avec indicatif)<input name="telephone" type="tel" autocomplete="tel" placeholder="+33 6… ou 05…" required></label>
-      <label>Votre recherche (facultatif)<textarea name="message" rows="3" placeholder="Ex. : 4 pièces, vue mer, budget…"></textarea></label>
+      <label>En quelques mots (facultatif)<textarea name="message" rows="3" placeholder="Ex. : 4 pièces vue mer, budget… ou : je vends un 5 pièces à Ir Yamim"></textarea></label>
       <button type="submit">Envoyer ma demande</button>
     </form>
   </section>
