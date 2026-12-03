@@ -17,3 +17,8 @@
 12. Fiche Google de Chlomo : vérifier, relier au site.
 13. Mise à jour régulière des prix et biens vendus (autorisée) : tâche planifiée à lancer avec son accord.
 14. Remplacer le lien de l'ancienne carte (formulaire cassé) par chlomoimmo.com/carte/ partout : WhatsApp, Facebook, Instagram, signature e-mail.
+
+## Ajouté le 3 déc. 2026 (7 h 36)
+15. Avis Google : Chlomo envoie le lien « Partager » de sa fiche Google Maps → remplacer AVIS_GOOGLE par le lien direct vers les avis (en français).
+16. Enregistrer le contact : proposer un 2e code QR « contact » (vCard), scanné avec l'appareil photo → enregistrement direct. Attendre son accord.
+17. Barre Netlify « Make public » : vérifier qu'elle disparaît une fois le site public ; sinon la désactiver dans Netlify.
