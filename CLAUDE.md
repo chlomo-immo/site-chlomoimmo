@@ -1,5 +1,7 @@
 # Site de Chlomo Chemouny – conseiller immobilier francophone à Netanya
 
+- Liste des choses à faire : `A-FAIRE.md` (la tenir à jour).
+
 - Site statique publié par Netlify depuis le dossier `site/` (voir `netlify.toml`).
 - Ne pas modifier `site/*.html` à la main : modifier `source/` puis lancer `python3 source/build.py`.
   - `source/content.py` : textes des 3 articles.
