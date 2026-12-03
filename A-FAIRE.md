@@ -31,3 +31,8 @@
 - Couverture Facebook finale centrée mise sur le profil (Drive : ARCHIVE – Site, carte et réseaux).
 - Fiche Google : site chlomoimmo.com, Instagram + page Facebook, description FR/HE (mot « ליווי » refusé par Google).
 - Reste : flux des biens de David ; articles fin janvier.
+
+## 3 déc. (12 h 50)
+- Netlify : formule Personal (9 $) prise le 3 déc. pour décembre seulement ; rappel le 28 déc. pour repasser en Free avant le 2 janv. (prochain prélèvement). Vérifier alors si le badge « Powered by Netlify » revient (désactivé le 3 déc.).
+- Carte installable comme application (icône = photo de Chlomo, cercle doré ; bouton « Ajouter ma carte sur mon écran » sur Android, astuce iPhone).
+- En attente : adresse du flux des biens de David → brancher le site (lecture en direct, sans mise en ligne à chaque prix).
