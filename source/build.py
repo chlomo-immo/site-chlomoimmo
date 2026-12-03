@@ -910,6 +910,8 @@ def carte_visite(lg):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500;600;700&family=Heebo:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/carte.css">
+<link rel="manifest" href="/carte/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/images/carte/apple-touch-icon.png">
 </head>
 <body>
 <main class="cv">
@@ -1039,6 +1041,7 @@ def carte_visite(lg):
   }});
   const q = document.getElementById('qr-bouton'), z = document.getElementById('qr');
   q.addEventListener('click', () => {{ z.hidden = !z.hidden; q.setAttribute('aria-expanded', String(!z.hidden)); }});
+  if ('serviceWorker' in navigator) {{ navigator.serviceWorker.register('/carte/sw.js', {{ scope: '/carte/' }}).catch(() => {{}}); }}
 }}
 </script>
 </body>

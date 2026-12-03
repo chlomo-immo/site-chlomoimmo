@@ -1,0 +1,28 @@
+{
+ "name": "Chlomo Chemouny – Carte de visite",
+ "short_name": "Chlomo",
+ "start_url": "/carte/",
+ "scope": "/carte/",
+ "display": "standalone",
+ "background_color": "#F4EFE6",
+ "theme_color": "#26215B",
+ "lang": "fr",
+ "icons": [
+  {
+   "src": "/images/carte/icone-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/images/carte/icone-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/images/carte/icone-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
