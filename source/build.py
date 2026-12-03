@@ -303,7 +303,7 @@ NOTE_PRIX = f'<p class="note-prix">Prix vérifiés le {BIENS["verifie_le_aff"]}.
 accueil = head("Chlomo Chemouny, conseiller immobilier francophone à Netanya",
   "Conseiller immobilier francophone à Netanya (Unity Real Estate Group). J'accompagne les francophones qui achètent, vendent ou louent, en Israël ou depuis l'étranger.", "/") + header("accueil") + f'''
 <section class="heros heros-avec-photo heros-accueil">
-  {photo_fond("netanya-front-de-mer", "Vue aérienne du front de mer de Netanya, la plage et la place du Kikar", eager=True)}
+  {photo_fond("netanya-promenade", "La promenade en bord de mer à Netanya, la plage et une tour résidentielle face à la mer", eager=True)}
   <div class="conteneur">
     <div class="heros-texte">
       <span class="surtitre">Netanya · Israël</span>
