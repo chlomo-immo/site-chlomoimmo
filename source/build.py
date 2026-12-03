@@ -149,7 +149,7 @@ def header(actif):
     return f'''<header class="entete">
   <div class="conteneur">
     <a class="logo" href="/" aria-label="Chlomo Chemouny, Unity Real Estate Group – accueil">
-      <span class="logo-nom"><strong>Chlomo Chemouny</strong><span>Immobilier · Netanya</span></span>
+      <span class="logo-nom"><strong>Chlomo Chemouny</strong><span>Conseiller immobilier · Netanya</span></span>
       <img class="logo-unity" src="/images/logo-unity-or.png" alt="by Unity Real Estate Group" width="263" height="160">
     </a>
     <a class="btn-entete-wa" href="{WA}" rel="noopener" target="_blank">{ICO["wa"]}<span>WhatsApp</span></a>
@@ -320,9 +320,9 @@ accueil = head("Chlomo Chemouny, conseiller immobilier francophone à Netanya",
 
 <div class="bande-faits">
   <ul class="conteneur">
-    <li><span>Licence de courtier</span>n° {LICENCE}</li>
+    <li><span>Numéro de licence</span>{LICENCE}</li>
     <li><span>Agence</span>{UNITY}</li>
-    <li><span>Langues</span>Français · Hébreu</li>
+    <li><span>Langues</span>Français · Hébreu · Anglais pratique</li>
   </ul>
 </div>
 
@@ -386,6 +386,23 @@ accueil = head("Chlomo Chemouny, conseiller immobilier francophone à Netanya",
         <p>Définir l'objectif du bien, comprendre le budget réel avec les frais et taxes, et coordonner avec votre avocat et votre courtier.</p>
         <a class="lien-suite" href="{ARTICLES[1]["slug"]}">Acheter depuis la France →</a></div>
     </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="metiers-titre">
+  <div class="conteneur">
+    <span class="surtitre">Avec {UNITY}</span>
+    <h2 id="metiers-titre"><span class="leger">Tous les métiers</span> sous le même toit</h2>
+    <div class="filet-or" aria-hidden="true"></div>
+    <p class="intro-metiers">Je travaille au sein d'une agence qui réunit plusieurs métiers. Quel que soit votre projet, vous gardez un seul interlocuteur francophone, et je mobilise les bonnes personnes autour de vous.</p>
+    <ul class="metiers">
+      <li><strong>Achat et vente</strong>Appartements, penthouses et maisons, dans le neuf comme dans l'ancien.</li>
+      <li><strong>Location</strong>Trouver un logement, ou louer votre bien à des locataires sérieux.</li>
+      <li><strong>Immobilier commercial</strong>Bureaux, commerces et locaux professionnels.</li>
+      <li><strong>Gestion de biens</strong>Pour les propriétaires qui vivent loin : locataires, entretien, suivi.</li>
+      <li><strong>Clientèle internationale</strong>Visites vidéo, suivi à distance, coordination avec vos conseillers à l'étranger.</li>
+      <li><strong>Partenaires de confiance</strong>Avocats, notaire, expert immobilier et courtiers en crédit.</li>
+    </ul>
   </div>
 </section>
 
@@ -486,7 +503,7 @@ apropos = head("À propos de Chlomo Chemouny, conseiller immobilier à Netanya",
         <li><strong>Agence :</strong> {UNITY}</li>
         <li><strong>Licence :</strong> n° {LICENCE}</li>
         <li><strong>Secteur :</strong> Netanya et environs</li>
-        <li><strong>Langues :</strong> français, hébreu</li>
+        <li><strong>Langues :</strong> français, hébreu, anglais pratique</li>
       </ul>
     </div>
     <div class="texte-long">
@@ -506,7 +523,7 @@ apropos = head("À propos de Chlomo Chemouny, conseiller immobilier à Netanya",
       <h2>Licence et cadre professionnel</h2>
       <ul>
         <li>Conseiller immobilier, licence de courtier en Israël n° {LICENCE}. Vous pouvez la vérifier dans le <a href="{REG}" rel="noopener" target="_blank">registre officiel des courtiers du ministère de la Justice</a>.</li>
-        <li>{UNITY}, Netanya. <a href="https://unityrealestategroup.com/fr/about/" rel="noopener" target="_blank">Page de présentation de l'équipe</a>.</li>
+        <li>{UNITY}, Netanya. <a href="https://unityrealestategroup.com/fr/about/" rel="noopener" target="_blank">Page de présentation de l'agence</a>.</li>
       </ul>
 
       <h2>Une équipe autour de vous</h2>
@@ -684,10 +701,12 @@ WAZE = "https://waze.com/ul?q=" + "SOHO%20Mefi%205%20Netanya"
 def bouton(href, texte, he, icone="", ext=True, cls=""):
     e = ' rel="noopener" target="_blank"' if ext else ""
     return f'<a class="cv-btn {cls}" href="{href}"{e}>{icone}<span>{texte}<small lang="he" dir="rtl">{he}</small></span></a>'
-AVIS_GOOGLE = "https://www.google.co.il/search?q=%D7%91%D7%99%D7%A7%D7%95%D7%A8%D7%95%D7%AA+%D7%A2%D7%9C+%D7%A9%D7%9C%D7%9E%D7%94+%D7%A9%D7%9E%D7%A2%D7%95%D7%A0%D7%99+-+%D7%99%D7%95%D7%A2%D7%A5+%D7%A0%D7%93%D7%9C%22%D7%9F+%D7%A0%D7%AA%D7%A0%D7%99%D7%94&hl=fr"
+AVIS_LIRE = "https://www.google.com/maps?cid=14338011496106808917&hl="
+AVIS_ECRIRE = "https://g.page/r/CVXW6Vp92frGEAE/review"
+NOTE_GOOGLE = ("5,0", "5.0", "14")   # vérifié le 3 déc. 2026 sur la fiche Google
 CATALOGUE_WA = "https://wa.me/c/972535333122"
 CLIENTS_ETRANGERS = "https://drive.google.com/file/d/1kDEkKb4OVfA8Wy7fwlsrc0_LcwAibeaK/view"
-WA_CARTE = "https://wa.me/972535333122?text=" + urllib.parse.quote("Bonjour Chlomo, je vous écris depuis votre carte de visite. J'aimerais avoir des renseignements.")
+WAZE = "https://waze.com/ul?q=" + "SOHO%20Mefi%205%20Netanya"
 _s = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"'
 CVI = {
   "main": f'<svg {_s}><circle cx="9" cy="7.5" r="3"/><path d="M3 19a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.3"/><path d="M15.5 14.2A4.8 4.8 0 0 1 21.5 19"/></svg>',
@@ -696,6 +715,7 @@ CVI = {
   "fb": f'<svg {_s}><path d="M14 8h2.5V4.5H14A4 4 0 0 0 10 8.5V11H7.5v3.5H10V21h3.5v-6.5H16l.5-3.5h-3V9a1 1 0 0 1 1-1z"/></svg>',
   "ig": f'<svg {_s}><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>',
   "etoile": f'<svg {_s}><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8 6.8 19.6l1-5.8-4.3-4.1 5.9-.8z"/></svg>',
+  "stylo": f'<svg {_s}><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>',
   "monde": f'<svg {_s}><path d="M3 18l7-2 4 2 7-2V6l-7 2-4-2-7 2z"/><path d="M10 6v10M14 8v10"/></svg>',
   "catalogue": f'<svg {_s}><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg>',
   "contact": f'<svg {_s}><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20a6.5 6.5 0 0 1 13 0M19 8v6M16 11h6"/></svg>',
@@ -703,150 +723,257 @@ CVI = {
   "partage": f'<svg {_s}><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4M8.2 13.2l7.6 4"/></svg>',
   "qr": f'<svg {_s}><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/></svg>',
 }
+
+TEMOS = [
+  {"nom": {"fr": "Ronit Sela", "en": "Ronit Sela", "he": "רונית סלע"},
+   "fr": "Nous avons rencontré une personne merveilleuse, sensible, qui parle d'égal à égal et très à l'écoute de nos besoins. J'ai ressenti son énergie positive et lui ai fait confiance immédiatement. Bien sûr, je n'ai pas été déçue et le premier appartement que nous avons vu m'a plu et je l'ai acheté. Je recommande vivement !!!",
+   "en": "We met a wonderful, sensitive person who speaks to you as an equal and really listens to your needs. I felt his positive energy and trusted him right away. Of course I was not disappointed: I liked the first apartment we saw, and I bought it. Highly recommended!!!",
+   "he": "פגשנו אדם מקסים, רגיש, שמדבר בגובה העיניים וקשוב מאוד לצרכים שלנו. הרגשתי את האנרגיה החיובית שלו וסמכתי עליו מיד. כמובן שלא התאכזבתי, הדירה הראשונה שראינו מצאה חן בעיניי וקניתי אותה. ממליצה בחום!!!"},
+  {"nom": {"fr": "Shlomit Faradian", "en": "Shlomit Faradian", "he": "שלומית פרדיאן"},
+   "fr": "Un niveau au-dessus de tous les autres. Service aimable et professionnel qui tient compte à la fois des besoins des acheteurs et est très à l'écoute des vendeurs. En bref, quiconque cherche une bonne expérience d'achat ou de vente, je recommande vivement !",
+   "en": "A level above everyone else. A kind and professional service that takes into account both the buyers' needs and is very attentive to the sellers. In short, anyone looking for a good buying or selling experience, I highly recommend!",
+   "he": "רמה אחת מעל כל השאר. שירות אדיב ומקצועי שמתחשב הן בצרכי הקונים והן קשוב מאוד למוכרים. בקצרה, מי שמחפש חוויית קנייה או מכירה טובה, אני ממליצה בחום!"},
+]
+
+T = {
+ "fr": dict(
+  dir="ltr", hl="fr", chemin="/carte/",
+  titre="Chlomo Chemouny · שלמה שמעוני – Carte de visite",
+  desc="Carte de visite digitale de Chlomo Chemouny, conseiller immobilier francophone à Netanya, Unity Real Estate Group.",
+  nom_haut="שלמה שמעוני", nom="Chlomo Chemouny", metier="Conseiller immobilier francophone · Netanya",
+  licence=f"Numéro de licence {LICENCE}", note=f"{NOTE_GOOGLE[0]} · {NOTE_GOOGLE[2]} avis Google",
+  wa_msg="Bonjour Chlomo, je vous écris depuis votre carte de visite. J'aimerais avoir des renseignements.",
+  wa="WhatsApp", appeler="Appeler", site="Mon site", biens="Biens à vendre", avis="Avis Google", laisser="Laisser un avis",
+  etrangers="Clients étrangers", catalogue="Catalogue WhatsApp", itin="Itinéraire bureau", enregistrer="Enregistrer le contact",
+  apropos_t="À propos de moi",
+  apropos=["Je m'appelle Chlomo Chemouny, conseiller immobilier à Netanya et alentours. J'accompagne des résidents israéliens et étrangers dans l'achat et la vente de biens, dans le neuf comme dans l'ancien, ainsi qu'en immobilier commercial.",
+           "Je travaille de manière ciblée, rigoureuse et transparente : de l'analyse initiale et la vérification du bien à une négociation précise, jusqu'à une transaction claire et sécurisée.",
+           "Je connais le marché local et les besoins des clients qui viennent de l'étranger. Je vous accompagne en français et en hébreu, et en anglais pratique. Parlez-moi de votre projet."],
+  atouts=[("main", "Accompagnement personnel", "Pour chaque client"), ("langues", "Français, hébreu", "Et anglais pratique"),
+          ("monde", "Israël et étranger", "Visites vidéo, suivi à distance"), ("maison", "Le bien qui vous correspond", "Neuf, ancien, commercial")],
+  props_t="Mes propriétés", glisser="Faites glisser pour voir les photos →", selection="Voir la sélection et les prix →",
+  vendus_t="Propriétés vendues", vendu="Vendu", temos_t="Témoignages clients", avis_tous="Voir tous les avis Google",
+  faq_t="Questions fréquentes",
+  faq=[("Comment se déroule l'accompagnement pour acheter ou vendre un bien ?", "Je vous accompagne à chaque étape : définition du besoin, sélection des biens, vérifications, négociation et coordination jusqu'à la signature. Un suivi clair, professionnel et transparent, pour un processus simple et sécurisé."),
+       ("Travaillez-vous avec des clients qui vivent à l'étranger ?", "Oui. Je travaille avec des clients israéliens et français, et j'accompagne particulièrement les acheteurs de l'étranger qui veulent acquérir un bien en Israël de manière sûre, avec des biens qui correspondent à leurs besoins. Visites vidéo possibles sur WhatsApp."),
+       ("Combien de temps faut-il pour vendre un appartement ?", "Cela dépend de l'emplacement, du prix et de la demande. Avec un prix juste et une démarche professionnelle, la vente se fait le plus souvent dans un délai raisonnable. Mon objectif : vendre, et vendre dans les meilleures conditions pour vous."),
+       ("Pourquoi travailler avec vous plutôt qu'avec un autre agent ?", "Je connais le marché de Netanya et des environs, et j'accompagne de nombreux résidents étrangers de A à Z : vérification du bien, négociation, suivi et transparence. Vous avez un interlocuteur unique, en français, qui défend vos intérêts.")],
+  form_t="Acheter ou vendre ? Parlons-en", form_p="Laissez vos coordonnées : je vous rappelle rapidement pour parler de votre projet.",
+  projet="Votre projet", choix=[("Acheter", "Acheter"), ("Vendre", "Vendre"), ("Louer / mettre en location", "Louer"), ("Investir", "Investir")],
+  f_nom="Nom et prénom", f_tel="Téléphone (avec indicatif)", f_tel_ph="+33 6… ou 05…", f_msg="En quelques mots (facultatif)",
+  f_msg_ph="Ex. : 4 pièces vue mer, budget… ou : je vends un 5 pièces à Ir Yamim", f_env="Envoyer ma demande",
+  partage_t="Vous connaissez quelqu'un qui achète ou vend ?", partage_p="Partagez ma carte, je m'occuperai bien de lui.",
+  partager="Partager", codes="Codes QR", copie="Lien copié ✓",
+  qr_carte="Ma carte", qr_carte_p="Scannez pour ouvrir ma carte", qr_contact="Mon contact", qr_contact_p="Scannez pour m'enregistrer dans vos contacts",
+  rdv="sur rendez-vous", horaires="Dim.–jeu. 8 h–20 h 30 · Ven. 8 h–12 h", bureau=BUREAU),
+ "en": dict(
+  dir="ltr", hl="en", chemin="/carte/en/",
+  titre="Chlomo Chemouny – Real estate advisor in Netanya – Business card",
+  desc="Digital business card of Chlomo Chemouny, French-speaking real estate advisor in Netanya, Unity Real Estate Group.",
+  nom_haut="שלמה שמעוני", nom="Chlomo Chemouny", metier="Real estate advisor · Netanya",
+  licence=f"Licence number {LICENCE}", note=f"{NOTE_GOOGLE[1]} · {NOTE_GOOGLE[2]} Google reviews",
+  wa_msg="Hello Chlomo, I am writing to you from your business card. I would like some information.",
+  wa="WhatsApp", appeler="Call", site="My website", biens="Properties for sale", avis="Google reviews", laisser="Leave a review",
+  etrangers="International clients", catalogue="WhatsApp catalogue", itin="Directions to office", enregistrer="Save contact",
+  apropos_t="About me",
+  apropos=["My name is Chlomo Chemouny, real estate advisor in Netanya and the surrounding area. I help Israeli and foreign residents buy and sell property, new and second-hand, as well as commercial real estate.",
+           "I work in a focused, rigorous and transparent way: from the initial analysis and verification of the property, through precise negotiation, to a clear and secure transaction.",
+           "I know the local market and the needs of clients coming from abroad. I work in French and Hebrew, and I can also help you in English. Tell me about your project."],
+  atouts=[("main", "Personal guidance", "For every client"), ("langues", "French, Hebrew", "And working English"),
+          ("monde", "Israel and abroad", "Video visits, remote follow-up"), ("maison", "The right property for you", "New, resale, commercial")],
+  props_t="My properties", glisser="Swipe to see the photos →", selection="See the selection and prices (in French) →",
+  vendus_t="Sold properties", vendu="Sold", temos_t="Client testimonials", avis_tous="See all Google reviews",
+  faq_t="Frequently asked questions",
+  faq=[("How does the process work when I want to buy or sell a property?", "I accompany you at every stage: defining your needs, selecting properties, checks, negotiation and coordination through to signing. Clear, professional and transparent follow-up, for a simple and secure process."),
+       ("Do you work with clients who live abroad?", "Yes. I work with Israeli and French clients, and I especially help buyers from abroad who want to buy a property in Israel safely, with properties that match their needs. Video visits are possible on WhatsApp."),
+       ("How long does it take to sell an apartment?", "It depends on the location, the price and demand. With a fair price and a professional approach, the sale usually happens within a reasonable time. My goal: to sell, and to sell on the best terms for you."),
+       ("Why work with you rather than another agent?", "I know the Netanya market and the surrounding area, and I guide many foreign residents from A to Z: property checks, negotiation, follow-up and transparency. You have a single contact who protects your interests.")],
+  form_t="Buying or selling? Let's talk", form_p="Leave your details: I will call you back quickly to discuss your project.",
+  projet="Your project", choix=[("Acheter", "Buy"), ("Vendre", "Sell"), ("Louer / mettre en location", "Rent"), ("Investir", "Invest")],
+  f_nom="Full name", f_tel="Phone (with country code)", f_tel_ph="+1… / +44… / 05…", f_msg="A few words (optional)",
+  f_msg_ph="E.g. 4 rooms, sea view, budget… or: I am selling a 5-room apartment", f_env="Send my request",
+  partage_t="Do you know someone who is buying or selling?", partage_p="Share my card, I will take good care of them.",
+  partager="Share", codes="QR codes", copie="Link copied ✓",
+  qr_carte="My card", qr_carte_p="Scan to open my card", qr_contact="My contact", qr_contact_p="Scan to save me in your contacts",
+  rdv="by appointment", horaires="Sun–Thu 8:00–20:30 · Fri 8:00–12:00", bureau="Unity Real Estate Group, 5 Mefi St, SOHO complex, Netanya"),
+ "he": dict(
+  dir="rtl", hl="iw", chemin="/carte/he/",
+  titre="שלמה שמעוני – יועץ נדל״ן בנתניה – כרטיס ביקור",
+  desc="כרטיס ביקור דיגיטלי של שלמה שמעוני, יועץ נדל״ן בנתניה, Unity Real Estate Group.",
+  nom_haut="Chlomo Chemouny", nom="שלמה שמעוני", metier="יועץ נדל״ן · נתניה",
+  licence=f"מספר רישיון {LICENCE}", note=f"{NOTE_GOOGLE[1]} · {NOTE_GOOGLE[2]} חוות דעת בגוגל",
+  wa_msg="שלום שלמה, אני פונה אליך מכרטיס הביקור הדיגיטלי שלך. אשמח לקבל פרטים.",
+  wa="וואטסאפ", appeler="התקשרו", site="האתר שלי", biens="נכסים למכירה", avis="חוות דעת בגוגל", laisser="כתבו חוות דעת",
+  etrangers="לקוחות מחו״ל", catalogue="קטלוג וואטסאפ", itin="ניווט למשרד", enregistrer="שמירת איש קשר",
+  apropos_t="קצת עליי",
+  apropos=["שמי שלמה שמעוני, יועץ נדל״ן בנתניה ובסביבה. אני מלווה תושבי ישראל ותושבי חוץ ברכישה ובמכירה של נכסים, חדש ויד שנייה, וגם בנדל״ן מסחרי.",
+           "אני עובד באופן ממוקד, מדויק ושקוף: מהניתוח הראשוני ובדיקת הנכס, דרך משא ומתן מדויק, ועד עסקה ברורה ובטוחה.",
+           "אני מכיר את השוק המקומי ואת הצרכים של לקוחות שמגיעים מחו״ל. אני עובד בעברית ובצרפתית, וגם באנגלית. דברו איתי על הפרויקט שלכם."],
+  atouts=[("main", "ליווי אישי", "לכל לקוח"), ("langues", "עברית, צרפתית", "וגם אנגלית"),
+          ("monde", "ישראל וחו״ל", "סיורי וידאו, ליווי מרחוק"), ("maison", "הנכס שמתאים לכם", "חדש, יד שנייה, מסחרי")],
+  props_t="הנכסים שלי", glisser="← החליקו לתמונות נוספות", selection="← למבחר הנכסים והמחירים (בצרפתית)",
+  vendus_t="נכסים שנמכרו", vendu="נמכר", temos_t="המלצות לקוחות", avis_tous="לכל חוות הדעת בגוגל",
+  faq_t="שאלות נפוצות",
+  faq=[("איך מתנהל תהליך הליווי כשאני רוצה לקנות או למכור נכס?", "אני מלווה אתכם בכל שלב: הגדרת הצורך, בחירת הנכסים, בדיקות, משא ומתן ותיאום עד החתימה. ליווי ברור, מקצועי ושקוף, לתהליך פשוט ובטוח."),
+       ("האם אתה עובד עם לקוחות שגרים בחו״ל?", "כן. אני עובד עם לקוחות ישראלים וצרפתים, ומלווה במיוחד רוכשים מחו״ל שרוצים לקנות נכס בישראל באופן בטוח, עם נכסים שמתאימים לצרכים שלהם. אפשר גם סיורי וידאו בוואטסאפ."),
+       ("כמה זמן לוקח למכור דירה?", "זה תלוי במיקום, במחיר ובביקוש. עם מחיר נכון ועבודה מקצועית, המכירה מתבצעת לרוב בזמן סביר. המטרה שלי: למכור, ולמכור בתנאים הטובים ביותר עבורכם."),
+       ("למה לעבוד איתך ולא עם סוכן אחר?", "אני מכיר את שוק נתניה והסביבה, ומלווה תושבי חוץ רבים מא׳ ועד ת׳: בדיקת הנכס, משא ומתן, ליווי ושקיפות. יש לכם איש קשר אחד ששומר על האינטרסים שלכם.")],
+  form_t="קונים או מוכרים? בואו נדבר", form_p="השאירו פרטים ואחזור אליכם בהקדם כדי לדבר על הפרויקט שלכם.",
+  projet="הפרויקט שלכם", choix=[("Acheter", "לקנות"), ("Vendre", "למכור"), ("Louer / mettre en location", "להשכיר"), ("Investir", "להשקיע")],
+  f_nom="שם מלא", f_tel="טלפון", f_tel_ph="05…", f_msg="כמה מילים (לא חובה)",
+  f_msg_ph="לדוגמה: 4 חדרים עם נוף לים, תקציב… או: אני מוכר דירת 5 חדרים", f_env="שליחת הפנייה",
+  partage_t="מכירים מישהו שקונה או מוכר נכס?", partage_p="שתפו את הכרטיס שלי, אדאג לו היטב.",
+  partager="שיתוף", codes="קודי QR", copie="הקישור הועתק ✓",
+  qr_carte="הכרטיס שלי", qr_carte_p="סרקו כדי לפתוח את הכרטיס", qr_contact="איש הקשר שלי", qr_contact_p="סרקו כדי לשמור אותי באנשי הקשר",
+  rdv="בתיאום מראש", horaires="א׳–ה׳ 8:00–20:30 · ו׳ 8:00–12:00", bureau="Unity Real Estate Group, מפי 5, מתחם סוהו, נתניה"),
+}
+
 def cvb(href, ico, texte, ext=True):
     e = ' rel="noopener" target="_blank"' if ext else ""
     return f'<a class="cv-btn" href="{href}"{e}>{ico}<span>{texte}</span></a>'
-def _slide(src, alt, badge=""):
-    b = '<span class="cv-badge">Vendu</span>' if badge else ""
-    return f'<figure class="cv-slide"><img src="{src}" alt="{alt}" loading="lazy">{b}</figure>'
-VENDUS = "\n".join(_slide(f"/images/carte/vendu-{i}.jpg", f"Appartement vendu à Netanya, photo {i}", "v") for i in range(1, 5))
-PRESTIGE = "\n".join([_slide(f"/images/carte/prestige-{i}.jpg", f"Bien proposé par Chlomo Chemouny, photo {i}") for i in range(1, 7)] + [_slide(f"/images/carte/bien-{i}.jpg", f"Appartement à Netanya, photo {i}") for i in range(1, 8)])
-TEMOIGNAGES = [
-  ("Ronit Sela", "Nous avons rencontré une personne merveilleuse, sensible, qui parle d'égal à égal et très à l'écoute de nos besoins. J'ai ressenti son énergie positive et lui ai fait confiance immédiatement. Bien sûr, je n'ai pas été déçue et le premier appartement que nous avons vu m'a plu et je l'ai acheté. Je recommande vivement !!!"),
-  ("Shlomit Faradian", "Un niveau au-dessus de tous les autres. Service aimable et professionnel qui tient compte à la fois des besoins des acheteurs et est très à l'écoute des vendeurs. En bref, quiconque cherche une bonne expérience d'achat ou de vente, je recommande vivement !"),
-]
-TEMO_HTML = "\n".join(f'<blockquote class="cv-temo"><div class="cv-etoiles" aria-label="5 étoiles sur 5">★★★★★</div><p>{t}</p><footer>— {n}</footer></blockquote>' for n, t in TEMOIGNAGES)
-FAQ_CARTE = [
-  ("Comment se déroule l'accompagnement pour acheter ou vendre un bien ?", "Je vous accompagne à chaque étape : définition du besoin, sélection des biens, vérifications, négociation et coordination jusqu'à la signature. Un suivi clair, professionnel et transparent, pour un processus simple et sécurisé."),
-  ("Travaillez-vous avec des clients qui vivent à l'étranger ?", "Oui. Je travaille avec des clients israéliens et français, et j'accompagne particulièrement les acheteurs de l'étranger qui veulent acquérir un bien en Israël de manière sûre, avec des biens qui correspondent à leurs besoins. Visites vidéo possibles sur WhatsApp."),
-  ("Combien de temps faut-il pour vendre un appartement ?", "Cela dépend de l'emplacement, du prix et de la demande. Avec un prix juste et une démarche professionnelle, la vente se fait le plus souvent dans un délai raisonnable. Mon objectif : vendre, et vendre dans les meilleures conditions pour vous."),
-  ("Pourquoi travailler avec vous plutôt qu'avec un autre agent ?", "Je connais le marché de Netanya et des environs, et j'accompagne de nombreux résidents étrangers de A à Z : vérification du bien, négociation, suivi et transparence. Vous avez un interlocuteur unique, en français, qui défend vos intérêts."),
-]
-FAQ_HTML = "\n".join(f'<details class="cv-faq"><summary>{q}</summary><p>{r}</p></details>' for q, r in FAQ_CARTE)
 
-carte_html = f"""<!DOCTYPE html>
-<html lang="fr" dir="ltr">
+def _slide(src, alt, badge=""):
+    b = f'<span class="cv-badge">{badge}</span>' if badge else ""
+    return f'<figure class="cv-slide"><img src="{src}" alt="{alt}" loading="lazy">{b}</figure>'
+
+def carte_visite(lg):
+    t = T[lg]
+    ext = lambda h: ' lang="fr" dir="ltr"' if lg != "fr" else ""
+    wa = "https://wa.me/972535333122?text=" + urllib.parse.quote(t["wa_msg"])
+    avis = AVIS_LIRE + t["hl"]
+    langues = "".join(f'<a href="{T[k]["chemin"]}"{" aria-current=\"page\"" if k == lg else ""} lang="{k}">{lbl}</a>' for k, lbl in (("he", "עב"), ("fr", "FR"), ("en", "EN")))
+    prestige = "\n".join([_slide(f"/images/carte/prestige-{i}.jpg", f"{t['props_t']} – {i}") for i in range(1, 7)] + [_slide(f"/images/carte/bien-{i}.jpg", f"{t['props_t']} – {i + 6}") for i in range(1, 8)])
+    vendus = "\n".join(_slide(f"/images/carte/vendu-{i}.jpg", f"{t['vendus_t']} – {i}", t["vendu"]) for i in range(1, 5))
+    temos = "\n".join(f'<blockquote class="cv-temo"><div class="cv-etoiles" aria-hidden="true">★★★★★</div><p>{x[lg]}</p><footer>— {x["nom"][lg]}</footer></blockquote>' for x in TEMOS)
+    faq = "\n".join(f'<details class="cv-faq"><summary>{q}</summary><p>{r}</p></details>' for q, r in t["faq"])
+    atouts = "\n".join(f'<li>{CVI[i]}<strong>{a}</strong><span>{b}</span></li>' for i, a, b in t["atouts"])
+    choix = "\n".join(f'<label><input type="radio" name="projet" value="{v}"{" required" if n == 0 else ""}><span>{l}</span></label>' for n, (v, l) in enumerate(t["choix"]))
+    apropos = "\n".join(f"<p>{p}</p>" for p in t["apropos"])
+    alternates = "\n".join(f'<link rel="alternate" hreflang="{k if k != "he" else "he"}" href="{SITE}{T[k]["chemin"]}">' for k in T)
+    return f"""<!DOCTYPE html>
+<html lang="{lg}" dir="{t['dir']}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chlomo Chemouny · שלמה שמעוני – Carte de visite</title>
-<meta name="description" content="Carte de visite digitale de Chlomo Chemouny, conseiller immobilier francophone à Netanya, Unity Real Estate Group.">
+<title>{t['titre']}</title>
+<meta name="description" content="{t['desc']}">
 <meta name="robots" content="noindex, follow">
-<link rel="canonical" href="{SITE}/carte/">
+<link rel="canonical" href="{SITE}{t['chemin']}">
+{alternates}
 <meta name="theme-color" content="#26215B">
 <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
-<meta property="og:title" content="Chlomo Chemouny · Conseiller immobilier francophone à Netanya">
-<meta property="og:description" content="Ma carte de visite : WhatsApp, biens, avis clients · יועץ נדל״ן בנתניה">
+<meta property="og:title" content="{t['titre']}">
+<meta property="og:description" content="{t['desc']}">
 <meta property="og:image" content="{SITE}/images/og-image.jpg">
-<meta property="og:url" content="{SITE}/carte/">
+<meta property="og:url" content="{SITE}{t['chemin']}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500;600;700&family=Heebo:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500;600;700&family=Heebo:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/carte.css">
 </head>
 <body>
 <main class="cv">
   <header class="cv-couverture">
     <img class="cv-couv-fond" src="/images/netanya-coucher-soleil-1000.jpg" alt="" aria-hidden="true">
+    <nav class="cv-langues" aria-label="Langue">{langues}</nav>
     <img class="cv-logo" src="/images/logo-unity-or.png" alt="by Unity Real Estate Group" width="263" height="160">
   </header>
 
   <section class="cv-identite">
-    <img class="cv-photo" src="/images/chlomo-chemouny-480.webp" alt="Chlomo Chemouny" width="480" height="480">
-    <p class="cv-he" lang="he" dir="rtl">שלמה שמעוני</p>
-    <h1>Chlomo Chemouny</h1>
-    <p class="cv-titre">Conseiller immobilier francophone · Netanya</p>
-    <p class="cv-lieu">{UNITY}</p>
-    <p class="cv-licence">Licence n° {LICENCE} · <span lang="he" dir="rtl">רישיון מס׳ {LICENCE}</span></p>
+    <img class="cv-photo" src="/images/chlomo-chemouny-480.webp" alt="{t['nom']}" width="480" height="480">
+    <p class="cv-he" lang="{'fr' if lg == 'he' else 'he'}" dir="{'ltr' if lg == 'he' else 'rtl'}">{t['nom_haut']}</p>
+    <h1>{t['nom']}</h1>
+    <p class="cv-titre">{t['metier']}</p>
+    <p class="cv-lieu" dir="ltr">{UNITY}</p>
+    <p class="cv-licence">{t['licence']}</p>
+    <a class="cv-note" href="{avis}" rel="noopener" target="_blank"><span class="cv-etoiles" aria-hidden="true">★★★★★</span> <span>{t['note']}</span></a>
 
     <div class="cv-principaux">
-      <a class="cv-gros cv-or" href="{WA_CARTE}" rel="noopener" target="_blank">{ICO["wa"]}<span>WhatsApp</span></a>
-      <a class="cv-gros" href="tel:{TEL}">{ICO["tel"]}<span>Appeler</span></a>
+      <a class="cv-gros cv-or" href="{wa}" rel="noopener" target="_blank">{ICO["wa"]}<span>{t['wa']}</span></a>
+      <a class="cv-gros" href="tel:{TEL}">{ICO["tel"]}<span>{t['appeler']}</span></a>
     </div>
 
     <div class="cv-grille">
-      {cvb("/", CVI["web"], "Mon site", ext=False)}
-      {cvb("/biens/", CVI["maison"], "Biens à vendre", ext=False)}
+      {cvb("/", CVI["web"], t['site'], ext=False)}
+      {cvb("/biens/", CVI["maison"], t['biens'], ext=False)}
+      {cvb(avis, CVI["etoile"], t['avis'])}
+      {cvb(AVIS_ECRIRE, CVI["stylo"], t['laisser'])}
       {cvb(FB, CVI["fb"], "Facebook")}
       {cvb(IG, CVI["ig"], "Instagram")}
-      {cvb(AVIS_GOOGLE, CVI["etoile"], "Avis Google")}
-      {cvb(CLIENTS_ETRANGERS, CVI["monde"], "Clients étrangers")}
-      {cvb(CATALOGUE_WA, CVI["catalogue"], "Catalogue WhatsApp")}
-      {cvb(WAZE, ICO["pin"], "Itinéraire bureau")}
+      {cvb(CLIENTS_ETRANGERS, CVI["monde"], t['etrangers'])}
+      {cvb(CATALOGUE_WA, CVI["catalogue"], t['catalogue'])}
     </div>
+    <div class="cv-grille cv-grille-1">{cvb(WAZE, ICO["pin"], t['itin'])}</div>
 
-    <a class="cv-enregistrer" href="/chlomo-chemouny.vcf">{CVI["contact"]}<span>Enregistrer le contact</span></a>
+    <a class="cv-enregistrer" href="/chlomo-chemouny.vcf">{CVI["contact"]}<span>{t['enregistrer']}</span></a>
   </section>
 
   <section class="cv-bloc">
-    <h2>À propos de moi</h2>
-    <p>Je m'appelle Chlomo Chemouny, conseiller immobilier à Netanya et alentours. J'accompagne des résidents israéliens et étrangers dans l'achat et la vente de biens, dans le neuf comme dans l'ancien, ainsi qu'en immobilier commercial.</p>
-    <p>Je travaille de manière ciblée, rigoureuse et transparente : de l'analyse initiale et la vérification du bien à une négociation précise, jusqu'à une transaction claire et sécurisée.</p>
-    <p>Je connais le marché local et les besoins des clients qui viennent de l'étranger. Je vous accompagne en français, en hébreu et en anglais. Parlez-moi de votre projet.</p>
+    <h2>{t['apropos_t']}</h2>
+    {apropos}
     <ul class="cv-atouts">
-      <li>{CVI["main"]}<strong>Accompagnement personnel</strong><span>Pour chaque client</span></li>
-      <li>{CVI["langues"]}<strong>Français, hébreu, anglais</strong><span>Dans votre langue</span></li>
-      <li>{CVI["monde"]}<strong>Israël et étranger</strong><span>Visites vidéo, suivi à distance</span></li>
-      <li>{CVI["maison"]}<strong>Le bien qui vous correspond</strong><span>Neuf, ancien, commercial</span></li>
+{atouts}
     </ul>
   </section>
 
   <section class="cv-bloc">
-    <h2>Mes propriétés</h2>
+    <h2>{t['props_t']}</h2>
     <div class="cv-carrousel">
-{PRESTIGE}
+{prestige}
     </div>
-    <p class="cv-glisser">Faites glisser pour voir les photos →</p>
-    <a class="cv-lien" href="/biens/">Voir la sélection et les prix →</a>
+    <p class="cv-glisser">{t['glisser']}</p>
+    <a class="cv-lien" href="/biens/">{t['selection']}</a>
   </section>
 
   <section class="cv-bloc">
-    <h2>Propriétés vendues</h2>
+    <h2>{t['vendus_t']}</h2>
     <div class="cv-carrousel">
-{VENDUS}
+{vendus}
     </div>
   </section>
 
   <section class="cv-bloc">
-    <h2>Témoignages clients</h2>
+    <h2>{t['temos_t']}</h2>
     <div class="cv-temos">
-{TEMO_HTML}
+{temos}
     </div>
-    <a class="cv-avis" href="{AVIS_GOOGLE}" rel="noopener" target="_blank">{CVI["etoile"]}<span>Voir tous les avis Google</span></a>
+    <a class="cv-avis" href="{avis}" rel="noopener" target="_blank">{CVI["etoile"]}<span>{t['avis_tous']}</span></a>
+    <a class="cv-avis" href="{AVIS_ECRIRE}" rel="noopener" target="_blank">{CVI["stylo"]}<span>{t['laisser']}</span></a>
   </section>
 
   <section class="cv-bloc">
-    <h2>Questions fréquentes</h2>
-{FAQ_HTML}
+    <h2>{t['faq_t']}</h2>
+{faq}
   </section>
 
   <section class="cv-bloc">
-    <h2>Acheter ou vendre ? Parlons-en</h2>
-    <p>Laissez vos coordonnées : je vous rappelle rapidement pour parler de votre projet.</p>
+    <h2>{t['form_t']}</h2>
+    <p>{t['form_p']}</p>
     <form class="cv-form" name="carte" method="POST" action="/merci/" data-netlify="true" netlify-honeypot="bot-field">
       <input type="hidden" name="form-name" value="carte">
+      <input type="hidden" name="langue" value="{lg}">
       <p hidden><label>Ne pas remplir <input name="bot-field"></label></p>
-      <fieldset class="cv-choix"><legend>Votre projet</legend>
-        <label><input type="radio" name="projet" value="Acheter" required><span>Acheter</span></label>
-        <label><input type="radio" name="projet" value="Vendre"><span>Vendre</span></label>
-        <label><input type="radio" name="projet" value="Louer / mettre en location"><span>Louer</span></label>
-        <label><input type="radio" name="projet" value="Investir"><span>Investir</span></label>
+      <fieldset class="cv-choix"><legend>{t['projet']}</legend>
+{choix}
       </fieldset>
-      <label>Nom et prénom<input name="nom" autocomplete="name" required></label>
-      <label>Téléphone (avec indicatif)<input name="telephone" type="tel" autocomplete="tel" placeholder="+33 6… ou 05…" required></label>
-      <label>En quelques mots (facultatif)<textarea name="message" rows="3" placeholder="Ex. : 4 pièces vue mer, budget… ou : je vends un 5 pièces à Ir Yamim"></textarea></label>
-      <button type="submit">Envoyer ma demande</button>
+      <label>{t['f_nom']}<input name="nom" autocomplete="name" required></label>
+      <label>{t['f_tel']}<input name="telephone" type="tel" autocomplete="tel" placeholder="{t['f_tel_ph']}" dir="ltr" required></label>
+      <label>{t['f_msg']}<textarea name="message" rows="3" placeholder="{t['f_msg_ph']}"></textarea></label>
+      <button type="submit">{t['f_env']}</button>
     </form>
   </section>
 
   <section class="cv-bloc cv-partage">
-    <h2>Vous connaissez quelqu'un qui achète ou vend ?</h2>
-    <p>Partagez ma carte, je m'occuperai bien de lui.</p>
+    <h2>{t['partage_t']}</h2>
+    <p>{t['partage_p']}</p>
     <div class="cv-principaux">
-      <button class="cv-gros cv-or" type="button" id="partager">{CVI["partage"]}<span>Partager</span></button>
-      <button class="cv-gros" type="button" id="qr-bouton">{CVI["qr"]}<span>Code QR</span></button>
+      <button class="cv-gros cv-or" type="button" id="partager">{CVI["partage"]}<span>{t['partager']}</span></button>
+      <button class="cv-gros" type="button" id="qr-bouton" aria-expanded="false" aria-controls="qr">{CVI["qr"]}<span>{t['codes']}</span></button>
     </div>
-    <div id="qr" class="cv-qr" hidden><img src="/images/carte/qr-carte.svg" alt="Code QR vers chlomoimmo.com/carte" width="220" height="220"><p>Scannez pour ouvrir ma carte</p></div>
+    <div id="qr" class="cv-qr" hidden>
+      <figure><img src="/images/carte/qr-carte.svg" alt="QR {t['qr_carte']}" width="180" height="180"><figcaption><strong>{t['qr_carte']}</strong>{t['qr_carte_p']}</figcaption></figure>
+      <figure><img src="/images/carte/qr-contact.svg" alt="QR {t['qr_contact']}" width="180" height="180"><figcaption><strong>{t['qr_contact']}</strong>{t['qr_contact_p']}</figcaption></figure>
+    </div>
   </section>
 
   <footer class="cv-pied">
@@ -855,28 +982,30 @@ carte_html = f"""<!DOCTYPE html>
       <span class="cv-sig-trait" aria-hidden="true"></span>
       <img class="cv-sig-unity" src="/images/signature-unity.png" alt="by Unity Real Estate Group" width="263" height="160">
     </div>
-    <p>{TEL_INTL} · {BUREAU} · sur rendez-vous</p>
-    <p>Dim.–jeu. 8 h–20 h 30 · Ven. 8 h–12 h</p>
+    <p><span dir="ltr">{TEL_INTL}</span> · {t['bureau']} · {t['rdv']}</p>
+    <p>{t['horaires']}</p>
   </footer>
 </main>
 <script>
 {{
   const b = document.getElementById('partager');
   b.addEventListener('click', async () => {{
-    const url = '{SITE}/carte/';
+    const url = '{SITE}{t['chemin']}';
     try {{
-      if (navigator.share) {{ await navigator.share({{ title: 'Chlomo Chemouny – Conseiller immobilier à Netanya', url }}); }}
-      else {{ await navigator.clipboard.writeText(url); b.querySelector('span').textContent = 'Lien copié ✓'; }}
+      if (navigator.share) {{ await navigator.share({{ title: document.title, url }}); }}
+      else {{ await navigator.clipboard.writeText(url); b.querySelector('span').textContent = '{t['copie']}'; }}
     }} catch (e) {{}}
   }});
   const q = document.getElementById('qr-bouton'), z = document.getElementById('qr');
-  q.addEventListener('click', () => {{ z.hidden = !z.hidden; }});
+  q.addEventListener('click', () => {{ z.hidden = !z.hidden; q.setAttribute('aria-expanded', String(!z.hidden)); }});
 }}
 </script>
 </body>
 </html>
 """
-write("/carte/", carte_html)
+
+for _lg in T:
+    write(T[_lg]["chemin"], carte_visite(_lg))
 
 # ================================================================ carte de contact (vCard)
 open(f"{OUT}/chlomo-chemouny.vcf", "w", newline="\r\n").write(f"""BEGIN:VCARD

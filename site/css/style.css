@@ -391,3 +391,14 @@ h2 { font-weight: 600; font-size: clamp(1.7rem, 3.6vw, 2.5rem); }
 .form-rappel input:focus, .form-rappel select:focus { border-color: var(--violet); outline: 2px solid var(--or); outline-offset: 1px; }
 .case-rappel { grid-column: 1 / -1; font-size: .85rem; color: var(--doux); display: flex; gap: .5rem; align-items: flex-start; }
 .case-rappel input { width: 18px; height: 18px; margin-top: .15rem; accent-color: var(--violet); flex: none; }
+
+/* Métiers sous le même toit */
+.intro-metiers { max-width: 46rem; margin: 0 0 2rem; }
+.metiers { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.6rem 2.5rem; grid-template-columns: 1fr; }
+@media (min-width: 700px) { .metiers { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1000px) { .metiers { grid-template-columns: 1fr 1fr 1fr; } }
+.metiers li { border-top: 1px solid var(--or); padding-top: 1rem; color: var(--doux); }
+.metiers strong { display: block; font-family: var(--titres); font-weight: 600; color: var(--violet); font-size: 1.05rem; margin-bottom: .35rem; }
+/* Logo Unity un peu plus visible */
+.logo-unity { height: 50px; }
+@media (max-width: 420px) { .logo-unity { height: 42px; } }

@@ -14,7 +14,7 @@ ARTICLES = [
  "seo": "Agent immobilier francophone à Netanya : mon accompagnement",
  "desc": "Agent immobilier francophone à Netanya : ce que je fais, comment je travaille, et les questions à poser à n'importe quel agent avant de signer.",
  "resume": "Ce que fait concrètement un agent francophone, comment je travaille, et les questions à poser à n'importe quel agent avant de lui faire confiance.",
- "date": "2027-02-04", "date_aff": "4 février 2027",
+ "date": "2026-12-03", "date_aff": "3 décembre 2026",
  "photo": "[PHOTO À FOURNIR PAR CHLOMO : une vraie photo prise à Netanya, par exemple une rue ou une entrée d'immeuble]",
  "intro": "Si vous cherchez un agent immobilier francophone à Netanya, c'est probablement que vous avez déjà compris une chose : acheter, vendre ou louer en Israël ne se fait pas comme en France. Les mots changent, les étapes aussi. Dans cet article, je vous explique ce que fait concrètement un agent francophone, comment je travaille, et les questions que vous pouvez poser à n'importe quel agent avant de lui faire confiance.",
  "corps": f"""Je m'appelle Chlomo Chemouny. Je suis conseiller immobilier à Netanya, au sein de Unity Real Estate Group, et j'accompagne les francophones qui achètent, vendent ou louent à Netanya et dans les environs.
@@ -84,7 +84,7 @@ Que vous habitiez à Netanya, ailleurs en Israël ou en France, vous pouvez me c
  "seo": "Acheter un appartement à Netanya depuis la France : les étapes",
  "desc": "Vous habitez en France et vous voulez acheter à Netanya ? Les étapes, le budget réel, l'équipe à constituer et les vérifications à faire, expliqués en français.",
  "resume": "Les étapes dans l'ordre, le budget réel à prévoir, l'équipe à constituer et les erreurs à éviter quand on achète à distance.",
- "date": "2027-02-18", "date_aff": "18 février 2027",
+ "date": "2026-12-03", "date_aff": "3 décembre 2026",
  "photo": "[PHOTO À FOURNIR PAR CHLOMO : une vraie photo de Netanya]",
  "intro": "Beaucoup de familles françaises pensent à Netanya : pour y faire leur alyah un jour, pour y avoir un pied-à-terre, ou pour investir. Acheter depuis la France est possible, mais cela demande de l'organisation. Je vous présente ici les étapes dans l'ordre, ce qu'il faut budgéter, et les erreurs que je vous conseille d'éviter.",
  "corps": f"""Je suis Chlomo Chemouny, conseiller immobilier francophone à Netanya, au sein de Unity Real Estate Group. Cet article donne des repères généraux. Il ne remplace pas le conseil d'un avocat israélien, d'un expert-comptable ni d'un courtier en crédit.
@@ -164,7 +164,7 @@ Dites-moi où vous en êtes, depuis quel pays vous achetez et dans quel délai. 
  "seo": "Quel quartier choisir à Netanya pour une famille francophone ?",
  "desc": "Comment choisir un quartier à Netanya quand on est une famille francophone : les critères du quotidien, une présentation des quartiers, et les erreurs à éviter.",
  "resume": "Une méthode pour choisir selon votre vie quotidienne, une première présentation des quartiers, et les erreurs à éviter.",
- "date": "2027-03-04", "date_aff": "4 mars 2027",
+ "date": "2026-12-03", "date_aff": "3 décembre 2026",
  "photo": "[PHOTO À FOURNIR PAR CHLOMO : une vraie rue de quartier à Netanya]",
  "intro": "« Quel est le meilleur quartier de Netanya ? » C'est la question que l'on me pose le plus souvent. Ma réponse est toujours la même : il n'y a pas de meilleur quartier, il y a le quartier qui correspond à votre vie. Dans ce guide, je vous donne une méthode pour choisir, puis une première présentation de plusieurs quartiers.",
  "corps": f"""Je suis Chlomo Chemouny, conseiller immobilier francophone à Netanya, au sein de Unity Real Estate Group.
