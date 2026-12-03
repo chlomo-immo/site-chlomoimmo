@@ -406,3 +406,9 @@ h2 { font-weight: 600; font-size: clamp(1.7rem, 3.6vw, 2.5rem); }
 @media (max-width: 760px) { .heros-accueil .fond-photo img { object-position: 78% 60%; } }
 /* En-tête téléphone : sous-titre sur une ligne */
 @media (max-width: 520px) { .logo span { letter-spacing: .08em; font-size: .6rem; white-space: nowrap; } .logo strong { letter-spacing: .06em; } }
+/* Avis clients */
+.avis-site .avis { margin: 0; display: flex; flex-direction: column; }
+.avis-etoiles { color: var(--or); letter-spacing: .15em; margin-bottom: .6rem; }
+.avis p { font-style: italic; flex: 1; }
+.avis footer { color: var(--violet); font-weight: 600; margin-top: .8rem; }
+.avis-trad { font-weight: 400; color: var(--doux); font-size: .85em; }

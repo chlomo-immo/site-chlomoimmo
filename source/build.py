@@ -299,6 +299,13 @@ CARTES_BIENS_ACCUEIL = "\n".join(carte_bien(x) for x in BIENS_TRIES[:3])
 NOTE_PRIX = f'<p class="note-prix">Prix vérifiés le {BIENS["verifie_le_aff"]}. Prix et disponibilités sous réserve : confirmez avec moi avant toute visite.</p>'
 
 
+AVIS_SITE_DATA = [
+  ("Chantal Bokobza", "3e achat/vente avec Chlomo. Un véritable professionnel, à l'écoute de ses clients. Une sincérité et une honnêteté exceptionnelles. Il suivra votre dossier du début à la fin sans faille. Un agent immobilier rare et de toute confiance.", ""),
+  ("Isabelle Fitoussi", "Nous tenons à remercier chaleureusement Chlomo pour son professionnalisme, sa gentillesse et sa disponibilité. Il a été à notre écoute, toujours présent et de très bon conseil. Nous le recommandons vivement à toutes les personnes qui recherchent un agent immobilier compétent et humain.", ""),
+  ("Anastasya Kossyrev", "Une très belle expérience pour la vente de notre appartement. Il a pris le temps de nous expliquer chaque détail, a été extrêmement réactif, et a conclu la vente dans les délais que nous souhaitions, ce qui était particulièrement important pour nous.", "traduit de l'anglais"),
+]
+AVIS_SITE = "".join(f'<blockquote class="carte avis"><div class="avis-etoiles" aria-hidden="true">★★★★★</div><p>{t}</p><footer>— {n}{f" <span class=\"avis-trad\">({tr})</span>" if tr else ""}</footer></blockquote>' for n, t, tr in AVIS_SITE_DATA)
+
 # ================================================================ ACCUEIL
 accueil = head("Chlomo Chemouny, conseiller immobilier francophone à Netanya",
   "Conseiller immobilier francophone à Netanya (Unity Real Estate Group). J'accompagne les francophones qui achètent, vendent ou louent, en Israël ou depuis l'étranger.", "/") + header("accueil") + f'''
@@ -403,6 +410,16 @@ accueil = head("Chlomo Chemouny, conseiller immobilier francophone à Netanya",
       <li><strong>Clientèle internationale</strong>Visites vidéo, suivi à distance, coordination avec vos conseillers à l'étranger.</li>
       <li><strong>Partenaires de confiance</strong>Avocats, notaire, expert immobilier et courtiers en crédit.</li>
     </ul>
+  </div>
+</section>
+
+<section class="section section-blanche" aria-labelledby="avis-titre">
+  <div class="conteneur">
+    <span class="surtitre">Avis Google · 5,0 ★ · 14 avis</span>
+    <h2 id="avis-titre"><span class="leger">Ils m'ont fait</span> confiance</h2>
+    <div class="filet-or" aria-hidden="true"></div>
+    <div class="grille grille-3 avis-site">{AVIS_SITE}</div>
+    <p style="margin-top:1.5rem"><a href="https://www.google.com/maps?cid=14338011496106808917&amp;hl=fr" rel="noopener" target="_blank">Lire les 14 avis sur Google →</a></p>
   </div>
 </section>
 
@@ -725,15 +742,37 @@ CVI = {
 }
 
 TEMOS = [
-  {"nom": {"fr": "Ronit Sela", "en": "Ronit Sela", "he": "רונית סלע"},
-   "fr": "Nous avons rencontré une personne merveilleuse, sensible, qui parle d'égal à égal et très à l'écoute de nos besoins. J'ai ressenti son énergie positive et lui ai fait confiance immédiatement. Bien sûr, je n'ai pas été déçue et le premier appartement que nous avons vu m'a plu et je l'ai acheté. Je recommande vivement !!!",
-   "en": "We met a wonderful, sensitive person who speaks to you as an equal and really listens to your needs. I felt his positive energy and trusted him right away. Of course I was not disappointed: I liked the first apartment we saw, and I bought it. Highly recommended!!!",
-   "he": "פגשנו אדם מקסים, רגיש, שמדבר בגובה העיניים וקשוב מאוד לצרכים שלנו. הרגשתי את האנרגיה החיובית שלו וסמכתי עליו מיד. כמובן שלא התאכזבתי, הדירה הראשונה שראינו מצאה חן בעיניי וקניתי אותה. ממליצה בחום!!!"},
-  {"nom": {"fr": "Shlomit Faradian", "en": "Shlomit Faradian", "he": "שלומית פרדיאן"},
-   "fr": "Un niveau au-dessus de tous les autres. Service aimable et professionnel qui tient compte à la fois des besoins des acheteurs et est très à l'écoute des vendeurs. En bref, quiconque cherche une bonne expérience d'achat ou de vente, je recommande vivement !",
-   "en": "A level above everyone else. A kind and professional service that takes into account both the buyers' needs and is very attentive to the sellers. In short, anyone looking for a good buying or selling experience, I highly recommend!",
-   "he": "רמה אחת מעל כל השאר. שירות אדיב ומקצועי שמתחשב הן בצרכי הקונים והן קשוב מאוד למוכרים. בקצרה, מי שמחפש חוויית קנייה או מכירה טובה, אני ממליצה בחום!"},
+  {"nom": {"fr": "Chantal Bokobza", "en": "Chantal Bokobza", "he": "שנטל בוקובזה"}, "orig": "fr",
+   "fr": "3e achat/vente avec Chlomo. Un véritable professionnel, à l'écoute de ses clients. Une sincérité et une honnêteté exceptionnelles. Il suivra votre dossier du début à la fin sans faille. Un agent immobilier rare et de toute confiance. Je vous le recommande vivement. Personne comme lui !",
+   "en": "My 3rd purchase/sale with Chlomo. A true professional who listens to his clients. Exceptional sincerity and honesty. He will follow your file from start to finish, flawlessly. A rare and completely trustworthy real estate agent. I highly recommend him. There is no one like him!",
+   "he": "העסקה השלישית שלי (קנייה/מכירה) עם שלמה. איש מקצוע אמיתי, קשוב ללקוחות שלו. כנות ויושר יוצאי דופן. הוא ילווה את התיק שלכם מההתחלה ועד הסוף, בלי פשרות. סוכן נדל״ן נדיר ואמין לחלוטין. ממליצה בחום. אין עוד כמוהו!"},
+  {"nom": {"fr": "Isabelle Fitoussi", "en": "Isabelle Fitoussi", "he": "איזבל פיטוסי"}, "orig": "fr",
+   "fr": "Un grand merci à notre agent immobilier Chlomo ! Nous tenons à remercier chaleureusement Chlomo pour son professionnalisme, sa gentillesse et sa disponibilité. Il a été à notre écoute, toujours présent et de très bon conseil. Une personne de confiance, sérieuse et agréable, qui accompagne ses clients avec beaucoup d'attention. Nous le recommandons vivement à toutes les personnes qui recherchent un agent immobilier compétent et humain.",
+   "en": "A big thank you to our real estate agent Chlomo! We warmly thank Chlomo for his professionalism, kindness and availability. He listened to us, was always there and gave excellent advice. A trustworthy, serious and pleasant person who guides his clients with great care. We highly recommend him to anyone looking for a competent and caring real estate agent.",
+   "he": "תודה גדולה לסוכן הנדל״ן שלנו, שלמה! אנחנו מודים לשלמה מכל הלב על המקצועיות, האדיבות והזמינות. הוא הקשיב לנו, היה תמיד שם ונתן עצות מצוינות. אדם אמין, רציני ונעים, שמלווה את לקוחותיו בתשומת לב רבה. אנחנו ממליצים עליו בחום לכל מי שמחפש סוכן נדל״ן מקצועי ואנושי."},
+  {"nom": {"fr": "Anastasya Kossyrev", "en": "Anastasya Kossyrev", "he": "אנסטסיה קוסירב"}, "orig": "en",
+   "fr": "Nous avons vécu une très belle expérience avec Chlomo pour la vente de notre appartement. Il a toujours été très poli, professionnel et attentif. Il a pris le temps de nous expliquer chaque détail, a été extrêmement réactif et toujours disponible pour répondre à nos questions. Il a réussi à conclure la vente dans les délais que nous souhaitions, ce qui était particulièrement important pour nous. Nous recommandons vivement Chlomo à toute personne qui cherche un agent immobilier compétent et fiable !",
+   "en": "We had a wonderful experience working with Chlomo on the sale of our condo. He was always very polite, professional, and attentive. He took the time to explain every detail of the process, was extremely responsive, and was always available to answer our questions. He also managed to complete the sale within our preferred timeframe, which was especially important to us. We highly recommend Chlomo to anyone looking for a knowledgeable and reliable real estate agent!",
+   "he": "חווינו חוויה נהדרת עם שלמה במכירת הדירה שלנו. הוא תמיד היה מנומס מאוד, מקצועי וקשוב. הוא הקדיש זמן להסביר כל פרט בתהליך, הגיב במהירות והיה זמין לכל שאלה. הוא גם הצליח לסגור את המכירה בלוח הזמנים שרצינו, מה שהיה חשוב לנו במיוחד. ממליצים בחום על שלמה לכל מי שמחפש סוכן נדל״ן בקיא ואמין!"},
+  {"nom": {"fr": "Itay Pirani", "en": "Itay Pirani", "he": "Itay Pirani"}, "orig": "he",
+   "fr": "Chlomo est bien plus qu'un conseiller immobilier : c'est un vrai partenaire. Il m'a accompagné pas à pas dans l'achat du bien, disponible, professionnel, rigoureux et surtout humain. Grâce à lui, la transaction s'est déroulée sans accroc et en toute confiance. Je le recommande vivement à tous ceux qui cherchent un accompagnement professionnel, fiable et bienveillant.",
+   "en": "Chlomo is much more than a real estate advisor: he is a true partner. He guided me step by step through the purchase: available, professional, thorough and above all human. Thanks to him, the deal went smoothly and with complete peace of mind. I highly recommend him to anyone looking for professional, reliable and caring support.",
+   "he": "שלמה הוא הרבה מעבר ליועץ נדל״ן — הוא שותף אמיתי לתהליך. ליווה אותי צעד אחר צעד ברכישת הנכס, היה זמין, מקצועי, יסודי, ובעיקר אנושי. בזכותו העסקה התנהלה בצורה חלקה ובתחושת ביטחון מלאה. ממליץ בחום לכל מי שמחפש ליווי מקצועי, אמין ואכפתי בעולם הנדל״ן."},
+  {"nom": {"fr": "Ronit Sela", "en": "Ronit Sela", "he": "רונית סלע"}, "orig": "he",
+   "fr": "Nous avons rencontré une personne merveilleuse, sensible, qui parle d'égal à égal et très à l'écoute de nos besoins. J'ai ressenti son énergie positive et lui ai fait confiance immédiatement. Bien sûr, je n'ai pas été déçue : le premier appartement que nous avons vu m'a plu et je l'ai acheté. Je recommande vivement !",
+   "en": "We met a wonderful, sensitive person who speaks to you as an equal and really listens to your needs. I felt his positive energy and trusted him right away. Of course I was not disappointed: I liked the first apartment we saw, and I bought it. Highly recommended!",
+   "he": "פגשנו אדם מקסים, רגיש, מדבר בגובה העיניים ומאוד קשוב לצרכים שלנו. הרגשתי את האנרגיה החיובית שלו ובטחתי בו מיד. כמובן שלא התאכזבתי והדירה הראשונה שראינו מצאה חן בעיניי וקניתי אותה. ממליצה בחום!!!"},
+  {"nom": {"fr": "Shlomit Faradian", "en": "Shlomit Faradian", "he": "Shlomit Faradian"}, "orig": "he",
+   "fr": "Un niveau au-dessus de tous les autres. Un service aimable et professionnel, qui tient compte des besoins des acheteurs et reste très à l'écoute des vendeurs. En bref, pour une bonne expérience d'achat ou de vente, je recommande vivement !",
+   "en": "A level above everyone else. Kind and professional service that takes into account the buyers' needs and is very attentive to the sellers. In short, for a good buying or selling experience, I highly recommend him!",
+   "he": "שלמה שמעוני – יועץ נדל״ן, רמה אחת מעל כולם. שירות אדיב ומקצועי, מתחשב גם בצרכי הקונים וגם קשוב מאוד למוכרים. בקיצור, מי שמחפש חוויה טובה בקנייה או מכירה – ממליצה בחום!"},
 ]
+TRAD = {"fr": {"en": "traduit de l'anglais", "he": "traduit de l'hébreu"},
+        "en": {"fr": "translated from French", "he": "translated from Hebrew"},
+        "he": {"fr": "תורגם מצרפתית", "en": "תורגם מאנגלית"}}
+def temo_html(x, lg):
+    note = f' <span class="cv-trad">({TRAD[lg][x["orig"]]})</span>' if x["orig"] != lg else ""
+    return f'<blockquote class="cv-temo"><div class="cv-etoiles" aria-hidden="true">★★★★★</div><p>{x[lg]}</p><footer>— {x["nom"][lg]}{note}</footer></blockquote>'
 
 T = {
  "fr": dict(
@@ -844,7 +883,7 @@ def carte_visite(lg):
     langues = "".join(f'<a href="{T[k]["chemin"]}"{" aria-current=\"page\"" if k == lg else ""} lang="{k}">{lbl}</a>' for k, lbl in (("he", "עב"), ("fr", "FR"), ("en", "EN")))
     prestige = "\n".join([_slide(f"/images/carte/prestige-{i}.jpg", f"{t['props_t']} – {i}") for i in range(1, 7)] + [_slide(f"/images/carte/bien-{i}.jpg", f"{t['props_t']} – {i + 6}") for i in range(1, 8)])
     vendus = "\n".join(_slide(f"/images/carte/vendu-{i}.jpg", f"{t['vendus_t']} – {i}", t["vendu"]) for i in range(1, 5))
-    temos = "\n".join(f'<blockquote class="cv-temo"><div class="cv-etoiles" aria-hidden="true">★★★★★</div><p>{x[lg]}</p><footer>— {x["nom"][lg]}</footer></blockquote>' for x in TEMOS)
+    temos = "\n".join(temo_html(x, lg) for x in TEMOS)
     faq = "\n".join(f'<details class="cv-faq"><summary>{q}</summary><p>{r}</p></details>' for q, r in t["faq"])
     atouts = "\n".join(f'<li>{CVI[i]}<strong>{a}</strong><span>{b}</span></li>' for i, a, b in t["atouts"])
     choix = "\n".join(f'<label><input type="radio" name="projet" value="{v}"{" required" if n == 0 else ""}><span>{l}</span></label>' for n, (v, l) in enumerate(t["choix"]))
